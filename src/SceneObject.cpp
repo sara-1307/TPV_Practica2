@@ -14,7 +14,11 @@ void SceneObject::EscribirDatos(std::ostream& archivo) const
 		<< position.getHeight() << " " << death << " ";
 }
 
-SceneObject::SceneObject(Game* game, std::istream& archivo,
+PlayState* SceneObject::getState() const 
+{
+	return static_cast<PlayState*>(game);
+}
+SceneObject::SceneObject(GameState* game, std::istream& archivo,
 	Texture* texture, int linea)
 	: GameObject(game), texture(texture)
 {
@@ -27,7 +31,7 @@ SceneObject::SceneObject(Game* game, std::istream& archivo,
 
 	position = Rectangle({ x, y }, w, h);
 }
-SceneObject::SceneObject(Texture* tex, Rectangle rec, Game* game)
+SceneObject::SceneObject(Texture* tex, Rectangle rec, GameState* game)
 	: GameObject(game), texture(tex), position(rec), death(false)
 {
 }

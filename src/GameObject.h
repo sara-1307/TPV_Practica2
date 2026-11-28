@@ -1,11 +1,11 @@
 #pragma once
 #include <fstream>
 
-class Game;
+class GameState;
 class GameObject
 {
 protected:
-	Game* game;
+	GameState* game;
 
 public:
 
@@ -14,7 +14,7 @@ public:
 	//	GameObject(Game* game); 
 
 	virtual void EscribirDatos(std::ostream& archivo) const = 0;
-	GameObject(Game* game);
+	GameObject(GameState* game);
 	virtual ~GameObject() = default;
 
 

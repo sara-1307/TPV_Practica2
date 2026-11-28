@@ -4,7 +4,7 @@
 //{
 //	this->game = game; 
 //}
-GameObject::GameObject(Game* game)
+GameObject::GameObject(GameState* game)
 {
 	this->game = game;
 }
