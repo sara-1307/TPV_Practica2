@@ -1,7 +1,7 @@
 #include "InfoBar.h"
-#include "InfoBar.h"
+#include "PlayState.h"
 
-InfoBar::InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int flechas, string objetivo, Game* game) : GameObject(game)
+InfoBar::InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int flechas, string objetivo, PlayState* game) : GameObject(game)
 {
 	
 	for (int i = 0; i < flechas;i++)
@@ -35,7 +35,7 @@ void InfoBar::update(int arrows, Texture* texvidas, float delta, int point)
 	{
 		int i = Lifes.size();
 		Rectangle pos(Point2D<>(20 + i * 35, 20), 30, 30);
-		Lifes.emplace_back(texvidas, pos, game);
+		Lifes.emplace_back(texvidas, pos, state);
 	}
 
 	while (Lifes.size() > arrows)
@@ -82,7 +82,7 @@ void InfoBar::PuntosProsimoNivel(string objetive, Texture* texpunt)
 		int i = Point.size();
 		Rectangle pos(Point2D<>(650 + i * 30, 20), 25, 35);
 
-		Point.emplace_back(texpunt, pos, game);
+		Point.emplace_back(texpunt, pos, state);
 		Point.back().Change(0);
 	}
 

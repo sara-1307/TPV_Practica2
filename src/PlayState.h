@@ -23,6 +23,7 @@
 #include "FileNotFound.h"
 
 class Bow;
+class PlayState;
 class PlayState : public GameState
 {
 protected:
@@ -37,7 +38,6 @@ private:
 	bool ganaste = false; // Controla si ganaste o perdiste
 	Bow* bow;
 	list<GameObject*> gameobjetc;
-	list<SceneObject*> sceneobject;
 	int NMariposa;
 
 	float baldelay;
@@ -66,11 +66,24 @@ public:
 
 
 
-	PlayState();
+	PlayState(Game* game);
 	~PlayState();
 	bool checkCollision(const Rectangle& rect);
 	void render() const override;
 	void update();
 	void handleEvents();
+	void EscribirDatos(std::ostream& archivo); 
+	void Quitarpuntuación(int point);
+	void DarPuntuacion(int mul);
+	void run();
+	bool loadLevel(string archivo);
+	
+
+	void save();
+	void cargar();
+
+	int nuevadir();
+
+	void GenerarMariposas();
 };
 

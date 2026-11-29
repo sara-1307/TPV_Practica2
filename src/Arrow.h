@@ -3,6 +3,7 @@
 #include "rectangle.h"
 #include "texture.h"
 #include "MobileObject.h"
+#include "PlayState.h"
 
 //Declaracion anticipada porque sino hay dependencias circulares
 class Game;
@@ -15,8 +16,8 @@ public:
 	void render() const override;
 	bool update(float delta)  override;
 
-	Arrow(Game* game, Texture* tex, Rectangle pos, Point2D<> velocidad);
-	Arrow(Game* game, std::istream& archivo, Texture* tex, int linea); // Constructor para leer los archivos
+	Arrow(PlayState* game, Texture* tex, Rectangle pos, Point2D<> velocidad);
+	Arrow(PlayState* game, std::istream& archivo, Texture* tex, int linea); // Constructor para leer los archivos
 	void EscribirDatos(std::ostream& archivo) const override; // Escribir los datos
 
 

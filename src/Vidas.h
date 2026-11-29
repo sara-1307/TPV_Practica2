@@ -7,7 +7,7 @@ class Vidas : public SceneObject
 private:
 
 public:
-	Vidas(Texture* tex, Rectangle pos, Game* game);
+	Vidas(Texture* tex, Rectangle pos, PlayState* game);
 	void render() const override;
 	bool update(float delta) override;
 

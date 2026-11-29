@@ -1,6 +1,6 @@
 #include "Vidas.h"
 
-Vidas::Vidas(Texture* tex, Rectangle pos, Game* game) : SceneObject(tex, pos, game)
+Vidas::Vidas(Texture* tex, Rectangle pos, PlayState* game) : SceneObject(tex, pos, game)
 {
 
 }

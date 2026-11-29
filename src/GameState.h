@@ -1,14 +1,16 @@
 #pragma once
 #include <list>
+using std::list;
 //#include <SDL3/SDL_events.h>
 #include "GameObject.h"
-#include "game.h"
+
 #include "EventHandler.h"
+class Game;
 class GameState
 {
 
 protected:
-	Game* game;
+	Game* tex;
 	list <GameObject*> gameObjectList;
 	list<EventHandler*> eventHandlerList;
 

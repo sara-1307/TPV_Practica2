@@ -11,9 +11,9 @@ protected:
 public:
 	void SobreUpdate();
 
-	MobileObject(Point2D<> Speed, Texture* tex, Rectangle rec, Game* game);
+	MobileObject(Point2D<> Speed, Texture* tex, Rectangle rec, PlayState* game);
 	void EscribirDatos(std::ostream& archivo) const override;
-	MobileObject(Game* game, std::istream& archivo, Texture* tex, int linea);
+	MobileObject(PlayState* game, std::istream& archivo, Texture* tex, int linea);
 };
 
 

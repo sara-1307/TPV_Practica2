@@ -19,13 +19,13 @@ private:
 
 
 public:
-	Balloon(Rectangle pos, int color, Point2D<> velocidad, Texture* tex, Game* game);
+	Balloon(Rectangle pos, int color, Point2D<> velocidad, Texture* tex, PlayState* game);
 	void render() const override;
 	bool hit(const Rectangle& obj)  override;
 	bool update(float delta) override;
 	Balloon();
 	bool getexploto() const;  // nos permite saber si ese globo ha explotado es decir el jugador lo revento
 	void EscribirDatos(std::ostream& archivo) const override; // Escribe los datos del globo
-	Balloon(Game* game, std::istream& archivo, Texture* tex, int linea);
+	Balloon(PlayState* game, std::istream& archivo, Texture* tex, int linea);
 };
 

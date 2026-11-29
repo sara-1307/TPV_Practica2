@@ -105,9 +105,6 @@
     <ClCompile Include="GameState.cpp">
       <Filter>Archivos de código fuente\ClasesBase</Filter>
     </ClCompile>
-    <ClCompile Include="PlayState.cpp">
-      <Filter>Archivos de código fuente</Filter>
-    </ClCompile>
     <ClCompile Include="Label.cpp">
       <Filter>Archivos de código fuente\Botones</Filter>
     </ClCompile>
@@ -116,6 +113,9 @@
     </ClCompile>
     <ClCompile Include="Button.cpp">
       <Filter>Archivos de código fuente\Botones</Filter>
+    </ClCompile>
+    <ClCompile Include="PlayState.cpp">
+      <Filter>Archivos de código fuente\ClasesHijas\ClasesState</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -179,9 +179,6 @@
     <ClInclude Include="GameState.h">
       <Filter>Archivos de encabezado\ClasesBase</Filter>
     </ClInclude>
-    <ClInclude Include="PlayState.h">
-      <Filter>Archivos de encabezado</Filter>
-    </ClInclude>
     <ClInclude Include="Label.h">
       <Filter>Archivos de encabezado\Botones</Filter>
     </ClInclude>
@@ -190,6 +187,9 @@
     </ClInclude>
     <ClInclude Include="Button.h">
       <Filter>Archivos de encabezado\Botones</Filter>
+    </ClInclude>
+    <ClInclude Include="PlayState.h">
+      <Filter>Archivos de encabezado\ClasesHijas</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

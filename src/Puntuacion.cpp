@@ -1,7 +1,7 @@
 #include "Puntuacion.h"
 #include "Puntuacion.h"
 
-Puntuacion::Puntuacion(Texture* tex, Rectangle pos, Game* game) : SceneObject(tex, pos, game)
+Puntuacion::Puntuacion(Texture* tex, Rectangle pos, PlayState* game) : SceneObject(tex, pos, game)
 {
 
 	frame = 0;

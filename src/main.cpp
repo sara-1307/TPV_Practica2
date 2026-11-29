@@ -6,6 +6,7 @@
 //
 
 #include "game.h"
+#include "PlayState.h"
 #include "GameError.h"
 #include <SDL3_image/SDL_image.h>
 

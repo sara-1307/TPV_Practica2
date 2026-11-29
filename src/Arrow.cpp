@@ -1,7 +1,7 @@
 #include "Arrow.h"
-#include "game.h"
+#include "PlayState.h"
 
-class Game;
+class PlayState;
 void Arrow::render() const
 {
 	texture->renderFrame(position.to_sdl(), 0, 0);
@@ -13,7 +13,7 @@ void Arrow::EscribirDatos(std::ostream& archivo) const
 	MobileObject::EscribirDatos(archivo);
 	archivo << "\n";
 }
-Arrow::Arrow(Game* game, std::istream& archivo, Texture* tex, int linea) :MobileObject(game, archivo, tex, linea)
+Arrow::Arrow(PlayState* game, std::istream& archivo, Texture* tex, int linea) :MobileObject(game, archivo, tex, linea)
 {
 	asesinados = 0; 
 }
@@ -31,7 +31,7 @@ bool Arrow::update(float delta)
 
 	Rectangle ArrowHitbox(Point2D<>(x, y), ArrowWidth, ArrowHeight);
 
-	if (game->checkCollision(ArrowHitbox))
+	if (getState()->checkCollision(ArrowHitbox))
 	{
 		asesinados++;
 	}
@@ -39,7 +39,7 @@ bool Arrow::update(float delta)
 
 	if (position.getTopLeftCorner().getX() > limit)
 	{
-		game->DarPuntuacion(asesinados); // Una vez la flecha ya ha salido significa que no puede dar a mas globos por lo que ya se pueden sumar los puntos conseguido con esa flecha
+		getState()->DarPuntuacion(asesinados); // Una vez la flecha ya ha salido significa que no puede dar a mas globos por lo que ya se pueden sumar los puntos conseguido con esa flecha
 		return false;
 	}
 	else
@@ -49,7 +49,7 @@ bool Arrow::update(float delta)
 
 }
 
-Arrow::Arrow(Game* game, Texture* tex, Rectangle pos, Point2D<> velocidad) : MobileObject(velocidad, tex, pos, game)
+Arrow::Arrow(PlayState* game, Texture* tex, Rectangle pos, Point2D<> velocidad) : MobileObject(velocidad, tex, pos, game)
 {
 
 	asesinados = 0;

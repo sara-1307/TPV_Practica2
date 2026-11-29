@@ -15,7 +15,7 @@ void Bow::EscribirDatos(std::ostream& archivo) const
 
 	archivo << Address.getX() << " " << Address.getY() << " " << Speed.getX() << " " << Speed.getY() << " " << NArrow << " " << armed << "\n";
 }
-Bow::Bow(Game* game, std::istream& archivo, Texture* tex, int linea)
+Bow::Bow(PlayState* game, std::istream& archivo, Texture* tex, int linea)
 	: SceneObject(game, archivo, tex, linea)
 {
 	float x, y, sx, sy;
@@ -49,7 +49,8 @@ Arrow* Bow::CrearFlecha()
 {
 
 	Rectangle rec(getposmed(), 100, 20);
-	return  new Arrow(game, game->getTexture(Game::ARROW), rec, Point2D<>(SpeedArrow, 0));
+	Texture* arrowTexture = getState()->getGame()->getTexture(Game::ARROW); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
+	return  new Arrow(static_cast<PlayState*>(state), arrowTexture, rec, Point2D<>(SpeedArrow, 0));
 
 
 }
@@ -82,7 +83,7 @@ bool Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 			{
 
 				armed = false;
-				game->addObject(CrearFlecha());
+				state->addObject(CrearFlecha());
 				NArrow--;
 				return true;
 			}
@@ -95,7 +96,7 @@ bool Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 	}
 	return false;
 }
-Bow::Bow(Rectangle pos, Texture* tex, Point2D<> speed, int NFlechas, bool armado, Point2D<> Address, Game* game) :SceneObject(tex, pos, game)
+Bow::Bow(Rectangle pos, Texture* tex, Point2D<> speed, int NFlechas, bool armado, Point2D<> Address, PlayState* game) :SceneObject(tex, pos, game)
 {
 
 	this->Address = Address;

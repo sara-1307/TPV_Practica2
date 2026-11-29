@@ -1,7 +1,8 @@
 #include "Butterfly.h"
 #include "game.h"
+#include "PlayState.h"
 
-Butterfly::Butterfly(Point2D<> Dirección, Rectangle pos, Point2D<> velocidad, Texture* textura, float limirdir, Game* game)
+Butterfly::Butterfly(Point2D<> Dirección, Rectangle pos, Point2D<> velocidad, Texture* textura, float limirdir, PlayState* game)
 	: MobileObject(velocidad, textura, pos, game)
 {
 
@@ -29,7 +30,7 @@ void Butterfly::render() const {
 	texture->renderFrame(position.to_sdl(), 0, FrameAnimation);
 }
 
-Butterfly::Butterfly(Game* game, std::istream& archivo,
+Butterfly::Butterfly(PlayState* game, std::istream& archivo,
 	Texture* tex, int linea)
 	: MobileObject(game, archivo, tex, linea)
 {
@@ -98,7 +99,7 @@ bool Butterfly::update(float delta)
 		position.move(Speed * delta);
 		if (position.getTopLeftCorner().getY() > Game::WINDOW_HEIGHT) // Solo me puedo morir si me han dado 
 		{
-			game->Quitarpuntuación(10);
+			getState()->Quitarpuntuación(10);
 			return false;
 		}
 		return true;
@@ -109,8 +110,8 @@ bool Butterfly::update(float delta)
 
 	if (mismadir >= limitdir) // Si ya ha pasado mi tiempo de moverme por esa misma dir me cambio a una dir aleatoria 
 	{
-		int x = game->nuevadir();
-		int y = game->nuevadir();
+		int x = getState()->nuevadir();
+		int y = getState()->nuevadir();
 		mismadir = 0;
 		Speed.SetX(x * 0.15f);
 		Speed.SetY(y * 0.15f);

@@ -9,7 +9,7 @@ private:
 
 	int frame;
 public:
-	Puntuacion(Texture* tex, Rectangle pos, Game* game);
+	Puntuacion(Texture* tex, Rectangle pos, PlayState* game);
 	void update(int pos);
 	bool update(float delta) override;
 	void render() const override;

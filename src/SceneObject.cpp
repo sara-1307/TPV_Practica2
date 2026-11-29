@@ -1,5 +1,5 @@
 #include "SceneObject.h"
-
+#include "PlayState.h"
 bool SceneObject::hit(const Rectangle& obj)
 {
 	if (position.hasIntersection(obj))
@@ -16,9 +16,9 @@ void SceneObject::EscribirDatos(std::ostream& archivo) const
 
 PlayState* SceneObject::getState() const 
 {
-	return static_cast<PlayState*>(game);
+	return static_cast<PlayState*>(state);
 }
-SceneObject::SceneObject(GameState* game, std::istream& archivo,
+SceneObject::SceneObject(PlayState* game, std::istream& archivo,
 	Texture* texture, int linea)
 	: GameObject(game), texture(texture)
 {
@@ -31,7 +31,7 @@ SceneObject::SceneObject(GameState* game, std::istream& archivo,
 
 	position = Rectangle({ x, y }, w, h);
 }
-SceneObject::SceneObject(Texture* tex, Rectangle rec, GameState* game)
+SceneObject::SceneObject(Texture* tex, Rectangle rec, PlayState* game)
 	: GameObject(game), texture(tex), position(rec), death(false)
 {
 }

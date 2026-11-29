@@ -23,7 +23,7 @@ bool Balloon::hit(const Rectangle& obj)
 	return false;
 }
 
-Balloon::Balloon(Game* game, std::istream& archivo, Texture* tex, int linea) : MobileObject(game, archivo, tex, linea)
+Balloon::Balloon(PlayState* game, std::istream& archivo, Texture* tex, int linea) : MobileObject(game, archivo, tex, linea)
 {
 	if (!(archivo >> color >> FrameAnimation) || color < 0 || color > 7 || FrameAnimation < 0 || FrameAnimation > 6)
 	{
@@ -41,7 +41,7 @@ bool Balloon::getexploto() const // explicado en el h
 	return death;
 }
 
-Balloon::Balloon(Rectangle pos, int color, Point2D<> velocidad, Texture* textura, Game* game) : MobileObject(velocidad, textura, pos, game)
+Balloon::Balloon(Rectangle pos, int color, Point2D<> velocidad, Texture* textura, PlayState* game) : MobileObject(velocidad, textura, pos, game)
 {
 
 	this->color = color;

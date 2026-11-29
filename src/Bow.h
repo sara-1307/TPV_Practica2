@@ -25,7 +25,7 @@ private:
 public:
 	bool handleEvent(const SDL_Event& event);
 
-	Bow(Rectangle pos, Texture* tex, Point2D<> speed, int NFlechas, bool armado, Point2D<> Address, Game* game);
+	Bow(Rectangle pos, Texture* tex, Point2D<> speed, int NFlechas, bool armado, Point2D<> Address, PlayState* game);
 
 	void render() const override;
 	bool update(float delta) override;
@@ -40,6 +40,6 @@ public:
 
 	void EscribirDatos(std::ostream& archivo) const override;
 
-	Bow(Game* game, std::istream& archivo, Texture* tex, int linea);
+	Bow(PlayState* game, std::istream& archivo, Texture* tex, int linea);
 };
 

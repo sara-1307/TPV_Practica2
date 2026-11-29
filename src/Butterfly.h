@@ -16,7 +16,7 @@ protected:
 
 
 public:
-	Butterfly(Point2D<> Dirección, Rectangle pos, Point2D<> velocidad, Texture* textura, float limitdir, Game* game);
+	Butterfly(Point2D<> Dirección, Rectangle pos, Point2D<> velocidad, Texture* textura, float limitdir,PlayState* game);
 
 	void render() const override;
 	bool update(float delta) override;
@@ -24,6 +24,6 @@ public:
 	bool hit(const Rectangle& obj) override;
 
 	void EscribirDatos(std::ostream& archivo) const override;
-	Butterfly(Game* game, std::istream& archivo, Texture* tex, int linea);
+	Butterfly(PlayState* game, std::istream& archivo, Texture* tex, int linea);
 };
 

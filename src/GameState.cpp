@@ -1,6 +1,7 @@
 #include "GameState.h"
+#include "game.h"
 Game* GameState::getGame() const {
-	return this->game;
+	return this->tex;
 }
  void GameState::addObject(GameObject* obj)
 {
@@ -25,13 +26,18 @@ Game* GameState::getGame() const {
 			 it++;
 		 }
 	 }
+	 return true; 
  }
  void GameState::render()  const
  {
-	 for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
+	 for (auto it = gameObjectList.begin(); it != gameObjectList.end(); ++it)
 	 {
 		 (*it)->render();
 	 }
+ }
+ GameState::GameState(Game* game)
+ {
+	 this-> tex = game; 
  }
 
 

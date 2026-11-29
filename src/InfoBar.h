@@ -2,7 +2,6 @@
 #include "Vidas.h"
 #include "Puntuacion.h"
 #include "GameObject.h"
-
 #include <vector>
 #include <string>
 using namespace std;
@@ -13,7 +12,7 @@ private:
 	std::vector<Puntuacion> Point;
 	
 public:
-	InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int Arrows, string objetive, Game* game);
+	InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int Arrows, string objetive, PlayState* game);
 	void render() const override;
 	void updatelife(); // Actualizamos las vidad del jugador
 	void updatepoint(int point);  // actualizamos los puntos

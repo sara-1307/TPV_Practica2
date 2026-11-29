@@ -2,10 +2,10 @@
 
 #include "texture.h"
 #include "rectangle.h"
-#include "PlayState.h"
 #include "GameObject.h"
 #include "FileFormatError.h"
 #include <fstream>
+class PlayState;
 class SceneObject : public GameObject
 {
 protected:
@@ -17,9 +17,9 @@ protected:
 public:
 	virtual bool hit(const Rectangle& obj);
 	void explotados();
-	SceneObject(Texture* tex, Rectangle rec, GameState* game);
+	SceneObject(Texture* tex, Rectangle rec, PlayState* game);
 	void EscribirDatos(std::ostream& archivo) const override;
-	SceneObject(GameState* game, std::istream& archivo, Texture* tex, int linea);
+	SceneObject(PlayState* game, std::istream& archivo, Texture* tex, int linea);
 	
 };
 

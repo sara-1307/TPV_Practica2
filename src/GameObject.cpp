@@ -6,5 +6,5 @@
 //}
 GameObject::GameObject(GameState* game)
 {
-	this->game = game;
+	this->state = game;
 }
