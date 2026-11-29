@@ -39,5 +39,9 @@ Game* GameState::getGame() const {
  {
 	 this-> tex = game; 
  }
+ void GameState::handleEvent(const SDL_Event& event)
+ {
+	
+ }
 
 

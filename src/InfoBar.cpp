@@ -7,13 +7,13 @@ InfoBar::InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int fle
 	for (int i = 0; i < flechas;i++)
 	{
 		Rectangle pos(Point2D<>(20 + i * 35, 20), 30, 30);
-		Lifes.emplace_back(texvidas, pos, game); //emplate en vez de push back porque con el pushback tengo que crear el objeto y meterselo y esto es directo y me encanta 
+		Lifes.emplace_back(texvidas, pos, static_cast<PlayState*>(state));
 	}
 	for (int i = 0; i < objetivo.size(); i++)
 	{
 		Rectangle pos(Point2D<>(650 + i * 30, 20), 25, 35);
 
-		Point.emplace_back(texpunt, pos, game);
+		Point.emplace_back(texpunt, pos, static_cast<PlayState*>(state));
 		Point.back().Change(0); //le meto 0 al principio
 	}
 }
@@ -35,7 +35,7 @@ void InfoBar::update(int arrows, Texture* texvidas, float delta, int point)
 	{
 		int i = Lifes.size();
 		Rectangle pos(Point2D<>(20 + i * 35, 20), 30, 30);
-		Lifes.emplace_back(texvidas, pos, state);
+		Lifes.emplace_back(texvidas, pos, static_cast<PlayState*>(state));
 	}
 
 	while (Lifes.size() > arrows)
@@ -82,7 +82,7 @@ void InfoBar::PuntosProsimoNivel(string objetive, Texture* texpunt)
 		int i = Point.size();
 		Rectangle pos(Point2D<>(650 + i * 30, 20), 25, 35);
 
-		Point.emplace_back(texpunt, pos, state);
+		Point.emplace_back(texpunt, pos, static_cast<PlayState*>(state));
 		Point.back().Change(0);
 	}
 

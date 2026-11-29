@@ -62,6 +62,57 @@ PlayState::~PlayState()
 	delete infoBar;
 }
 
+void PlayState::render() const
+{
+	GameState::render();
+}
+void PlayState::update()
+{
+	
+}
+bool PlayState::update(float delta)
+{
+     GameState::update(delta); 
+	 return true; 
+}
+void PlayState::handleEvents()
+{
+	SDL_Event event;
+	
+		while (SDL_PollEvent(&event))
+		{
+			if (event.type == SDL_EVENT_QUIT)
+			{
+				exit = true;
+			}
+			else if (event.type == SDL_EVENT_KEY_DOWN)
+			{
+				if (event.key.key == SDLK_S &&
+					(event.key.mod & SDL_KMOD_CTRL))
+				{
+	
+					save();
+				}
+				else if (event.key.key == SDLK_O &&
+					(event.key.mod & SDL_KMOD_CTRL))
+				{
+	
+					cargar();
+				}
+			}
+	
+	
+			if (bow->handleEvent(event))
+			{
+				infoBar->updatelife();
+				arrows--;
+			}
+		}
+}
+void PlayState::handleEvent(const SDL_Event&) 
+{
+
+}
 
 void PlayState::EscribirDatos(std::ostream& archivo)
 {

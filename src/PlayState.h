@@ -37,7 +37,6 @@ private:
 	float FrameTime = 0;
 	bool ganaste = false; // Controla si ganaste o perdiste
 	Bow* bow;
-	list<GameObject*> gameobjetc;
 	int NMariposa;
 
 	float baldelay;
@@ -69,9 +68,13 @@ public:
 	PlayState(Game* game);
 	~PlayState();
 	bool checkCollision(const Rectangle& rect);
+
 	void render() const override;
 	void update();
+	bool update(float delta) override; 
 	void handleEvents();
+    void handleEvent(const SDL_Event&) override; 
+
 	void EscribirDatos(std::ostream& archivo); 
 	void Quitarpuntuación(int point);
 	void DarPuntuacion(int mul);
