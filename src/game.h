@@ -12,6 +12,7 @@
 
 #include <vector>
 #include <random>
+#include "gameStateMachine.h"
 
 
 
@@ -30,7 +31,7 @@ class Texture;
  */
 class Bow;
 class PlayState;
-class Game
+class Game: private GameStateMachine
 {
 public:
 	// Número de actualizaciones por segundo
@@ -62,13 +63,17 @@ private:
 	
 
 public:
+	using GameStateMachine::pushState;
+
 	Game();
 	~Game();
 	void  run();
 	// Obtiene una textura por su nombre
 	Texture* getTexture(TextureName name) const;
-	
 	void borrartextura();
+
+	void renderGame() const;
+	void handlethisEvent();
 
 };
 

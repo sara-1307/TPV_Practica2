@@ -1,5 +1,5 @@
 #include "gameStateMachine.h"
-
+#include <iostream>
 using namespace std;
 
 GameStateMachine::~GameStateMachine()

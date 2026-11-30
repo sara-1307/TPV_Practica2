@@ -32,6 +32,7 @@ Game* GameState::getGame() const {
  {
 	 for (auto it = gameObjectList.begin(); it != gameObjectList.end(); ++it)
 	 {
+
 		 (*it)->render();
 	 }
  }

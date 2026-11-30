@@ -70,15 +70,14 @@ public:
 	bool checkCollision(const Rectangle& rect);
 
 	void render() const override;
-	void update();
+	//void update();
 	bool update(float delta) override; 
-	void handleEvents();
+	//void handleEvents();
     void handleEvent(const SDL_Event&) override; 
 
 	void EscribirDatos(std::ostream& archivo); 
 	void Quitarpuntuación(int point);
 	void DarPuntuacion(int mul);
-	void run();
 	bool loadLevel(string archivo);
 	
 

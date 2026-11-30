@@ -29,6 +29,8 @@ PlayState::PlayState(Game* game) : GameState(game)
 	bow = new Bow(rectArco, game->getTexture(Game::BOW), Point2D<>(0, 1), arrows, true, Point2D<>(0, 0), this);
 	cont = deltatime = puntuacion = TimeBalloons = 0; // Se que deltatime no lo uso es porque quiero preguntarle algo a Rubén y lo dejo para cuando lo pregunte
 	infoBar = new InfoBar(game->getTexture(Game::DIGITS), game->getTexture(Game::ARROW), game->getTexture(Game::DANCE), arrows, to_string(goal), this);
+	this->gameObjectList.push_back(bow);
+	this->gameObjectList.push_back(infoBar);
 
 
 	GenerarMariposas();
@@ -61,26 +63,62 @@ PlayState::~PlayState()
 	delete bow;
 	delete infoBar;
 }
-
 void PlayState::render() const
 {
+
 	GameState::render();
-}
-void PlayState::update()
-{
-	
 }
 bool PlayState::update(float delta)
 {
      GameState::update(delta); 
+	 	//infoBar->update(arrows, getTexture(ARROW), FRAME_PERIOD, puntuacion);
+	 	for (auto it =gameObjectList.begin(); it != gameObjectList.end(); it++)
+	 	{
+	 		(*it)->update(FRAME_PERIOD);
+	 	}
+	 	TimeBalloons += FRAME_PERIOD;
+	 	if (TimeBalloons >= baldelay)
+	 	{
+	 		CreateBalloon();
+	 		TimeBalloons = 0;
+	 	}
+	 	// globos
+	 
+	 	auto it = sceneobject.begin();
+	 	while (it != sceneobject.end())
+	 	{
+	 		if (!(*it)->update(FRAME_PERIOD))
+	 		{
+	 			delete* it;
+	 			it = sceneobject.erase(it);
+	 		}
+	 		else
+	 		{
+	 			it++;
+	 		}
+	 	}
+	 
+	 	//arco
+	 	if (!bow->update(FRAME_PERIOD)) exit = true;
+	 
+	 	FrameTime = SDL_GetTicks() - StartTime;
+	 	if (FrameTime < FRAME_PERIOD)
+	 	{
+	 		SDL_Delay(FRAME_PERIOD - FrameTime);
+	 	}
+	 	//RevisarMeta();
+	 	if (NMariposa == 0)
+	 	{
+	 		exit = true;
+	 	}
+
 	 return true; 
 }
-void PlayState::handleEvents()
+void PlayState::handleEvent(const SDL_Event& event)
 {
-	SDL_Event event;
 	
-		while (SDL_PollEvent(&event))
-		{
+		//while (event)
+		//{
 			if (event.type == SDL_EVENT_QUIT)
 			{
 				exit = true;
@@ -107,11 +145,7 @@ void PlayState::handleEvents()
 				infoBar->updatelife();
 				arrows--;
 			}
-		}
-}
-void PlayState::handleEvent(const SDL_Event&) 
-{
-
+		//}
 }
 
 void PlayState::EscribirDatos(std::ostream& archivo)
@@ -135,15 +169,6 @@ void PlayState::DarPuntuacion(int mul)
 		extra = 1 * mul; // Te sumo la cantidad de globos extras que has destruido con la misma flecha 
 	}
 	puntuacion += ballpoints * mul + extra;
-
-}
-void PlayState::run()
-{
-	while (!exit) {
-		handleEvents();
-		update();
-		render();
-	}
 
 }
 bool PlayState::loadLevel(string archivo)

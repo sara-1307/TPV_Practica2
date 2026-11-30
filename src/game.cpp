@@ -9,6 +9,7 @@
 #include "SDLError.h"
 #include "GameError.h"
 #include <sstream>
+#include "PlayState.h"
 
 
 
@@ -37,11 +38,26 @@ constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 };
 void Game::run()
 {
-	
+	PlayState* p = new PlayState(this);
+	this->pushState(p);
+	while (!empty())
+	{
+		float StartTime = SDL_GetTicks();
+
+		this->update(FRAME_PERIOD);
+		this->renderGame();
+		this->handlethisEvent();
+
+
+		float FrameTime = SDL_GetTicks() - StartTime;
+			if (FrameTime < FRAME_PERIOD)
+			{
+				SDL_Delay(FRAME_PERIOD - FrameTime);
+			}
+		
+	}
 }
-Game::Game()
-	
-	
+Game::Game()	
 {
 	// Carga SDL y crea la ventana con su renderizador
 	if (!SDL_Init(SDL_INIT_VIDEO))
@@ -74,13 +90,6 @@ Game::Game()
 
 	// Configura que se pueden utilizar capas translúcidas
 	// SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
-
-	
-
-
-
-
-
 }
 void Game::borrartextura()
 {
@@ -90,9 +99,6 @@ void Game::borrartextura()
 		textures[i] = nullptr;
 	}
 }
-
-
-
 Game::~Game()
 {
 	
@@ -105,6 +111,21 @@ Game::~Game()
 	
 }
 
+void Game::renderGame() const
+{
+	SDL_RenderClear(renderer);
+	this->render();
+	SDL_SetRenderDrawColor(renderer, 1, 1, 1, 255);
+	SDL_RenderPresent(renderer);
+}
+void Game::handlethisEvent() {
+	//Leemos el evento y si encontramos alguno llamamos la handle events
+	SDL_Event event;
+	if (SDL_PollEvent(&event))
+	{
+		this->handleEvent(event);
+	}
+}
 //void Game::render() const //Preguntar a ruben porque hay que poner const tambien en el interador 
 //{
 //
