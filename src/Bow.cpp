@@ -83,7 +83,7 @@ bool Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 			{
 
 				armed = false;
-				state->addObject(CrearFlecha());
+				this->getState()->addSceneObject(CrearFlecha());
 				NArrow--;
 				return true;
 			}

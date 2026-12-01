@@ -4,6 +4,7 @@
 #include "MainMenuState.h"
 class EndState: public GameState
 {
-	EndState(GameState* state);
+public:
+	EndState(Game* state);
 };
 

@@ -41,6 +41,7 @@ public:
 	// Tamaño real de la ventana
 	static constexpr int WINDOW_WIDTH = 800; // ancho
 	static constexpr int WINDOW_HEIGHT = 600; // altura
+	//Es crimen de guerra o no?
 
 	enum TextureName
 	{
@@ -56,6 +57,7 @@ public:
 		CARGARPARTIDA,
 		CONTINUAR,
 		GUARDARPARTIDA,
+		FONDOMENU,
 		NUM_TEXTURES
 	};
 
@@ -63,6 +65,9 @@ private:
 	SDL_Window* window;
 	SDL_Renderer* renderer;
 	std::array<Texture*, NUM_TEXTURES> textures;
+	bool exit;
+
+	float r, g, b, a;
 
 	
 
@@ -71,6 +76,7 @@ private:
 public:
 	using GameStateMachine::pushState;
 	using GameStateMachine::replaceState;
+	using GameStateMachine::popState;
 
 	Game();
 	~Game();
@@ -78,9 +84,12 @@ public:
 	// Obtiene una textura por su nombre
 	Texture* getTexture(TextureName name) const;
 	void borrartextura();
+	void setBGcolor(float r,float g,float b,float a);
 
 	void renderGame() const;
 	void handlethisEvent();
+	void Exit();
+	SDL_Window* getWindow();
 
 };
 

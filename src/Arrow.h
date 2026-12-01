@@ -18,6 +18,7 @@ public:
 
 	Arrow(PlayState* game, Texture* tex, Rectangle pos, Point2D<> velocidad);
 	Arrow(PlayState* game, std::istream& archivo, Texture* tex, int linea); // Constructor para leer los archivos
+	~Arrow();
 	void EscribirDatos(std::ostream& archivo) const override; // Escribir los datos
 
 

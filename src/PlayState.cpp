@@ -1,4 +1,7 @@
 #include "PlayState.h"
+#include "PlayState.h"
+#include "PauseState.h"
+#include "EndState.h"
 #include "Bow.h"
 constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
 
@@ -39,42 +42,37 @@ PlayState::PlayState(Game* game) : GameState(game)
 }
 void PlayState::CreateBalloon()
 {
-
 	int color = std::uniform_int_distribution<int>(0, 5)(randomGenerator);
 	int posx = std::uniform_int_distribution<int>(300, 700)(randomGenerator);
 	float velocidad = std::uniform_real_distribution<float>(0.1f, 0.3f)(randomGenerator);
 	Rectangle rectball(Point2D<>(posx, WINDOW_HEIGHT + 90), 90, 90);
 	Balloon* bal = new Balloon(rectball, color, Point2D<>(0, -velocidad), tex->getTexture(Game::BALLOON), this);
-	addObject(bal);
-
-
+	addSceneObject(bal);
 }
 PlayState::~PlayState()
 {
-	list<SceneObject*>::iterator it = sceneobject.begin();
-	while (it != sceneobject.end())
+	list<GameObject*>::iterator it = gameObjectList.begin();
+	while (it != gameObjectList.end())
 	{
 		delete* it;
-		it = sceneobject.erase(it);
+		it = gameObjectList.erase(it);
 	}
-
-	
-
-	delete bow;
-	delete infoBar;
 }
 void PlayState::render() const
 {
-
 	GameState::render();
 }
 bool PlayState::update(float delta)
 {
-     GameState::update(delta); 
-	 	//infoBar->update(arrows, getTexture(ARROW), FRAME_PERIOD, puntuacion);
-	 	for (auto it =gameObjectList.begin(); it != gameObjectList.end(); it++)
+	//Preguntar como seguir heredando el gamestate
+     //GameState::update(delta); 
+	 	infoBar->update(arrows, this->getGame()->getTexture(Game::ARROW), delta, puntuacion);
+	 	for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
 	 	{
-	 		(*it)->update(FRAME_PERIOD);
+			if (!(*it)->update(FRAME_PERIOD))
+			{
+				obliterateObject(it);
+			}
 	 	}
 	 	TimeBalloons += FRAME_PERIOD;
 	 	if (TimeBalloons >= baldelay)
@@ -82,55 +80,30 @@ bool PlayState::update(float delta)
 	 		CreateBalloon();
 	 		TimeBalloons = 0;
 	 	}
-	 	// globos
-	 
-	 	auto it = sceneobject.begin();
-	 	while (it != sceneobject.end())
-	 	{
-	 		if (!(*it)->update(FRAME_PERIOD))
-	 		{
-	 			delete* it;
-	 			it = sceneobject.erase(it);
-	 		}
-	 		else
-	 		{
-	 			it++;
-	 		}
-	 	}
 	 
 	 	//arco
-	 	if (!bow->update(FRAME_PERIOD)) exit = true;
+	 	if (!bow->update(FRAME_PERIOD)) this->getGame()->Exit();
 	 
 	 	FrameTime = SDL_GetTicks() - StartTime;
 	 	if (FrameTime < FRAME_PERIOD)
 	 	{
 	 		SDL_Delay(FRAME_PERIOD - FrameTime);
 	 	}
-	 	//RevisarMeta();
+	 	RevisarMeta();
 	 	if (NMariposa == 0)
 	 	{
-	 		exit = true;
+			this->getGame()->Exit();
 	 	}
 
 	 return true; 
 }
 void PlayState::handleEvent(const SDL_Event& event)
 {
-	
-		//while (event)
-		// 
-		//{
-
 	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
 	{
-		getGame()->pushState(new PauseState(this)); //NO puedo mas
+		getGame()->pushState(new PauseState(this->getGame())); //NO puedo mas
 		return;
 	}
-
-			if (event.type == SDL_EVENT_QUIT)
-			{
-				exit = true;
-			}
 			else if (event.type == SDL_EVENT_KEY_DOWN)
 			{
 				if (event.key.key == SDLK_S &&
@@ -155,7 +128,6 @@ void PlayState::handleEvent(const SDL_Event& event)
 			}
 		//}
 }
-
 void PlayState::EscribirDatos(std::ostream& archivo)
 {
 	archivo << "Game " << level << " " << puntuacion << " " << arrows << " " << ganaste << "\n";
@@ -177,6 +149,7 @@ void PlayState::DarPuntuacion(int mul)
 		extra = 1 * mul; // Te sumo la cantidad de globos extras que has destruido con la misma flecha 
 	}
 	puntuacion += ballpoints * mul + extra;
+	std::cout << puntuacion; 
 
 }
 bool PlayState::loadLevel(string archivo)
@@ -219,7 +192,7 @@ bool PlayState::loadLevel(string archivo)
 		else if (palabras == "bgcolor")
 		{
 			archi >> Red >> Green >> Blue;
-
+			this->getGame()->setBGcolor(Red, Green, Blue, 1);
 		}
 		else
 		{
@@ -244,7 +217,6 @@ bool PlayState::checkCollision(const Rectangle& rect)
 
 	while (it != sceneobject.end() && !((*it)->hit(rect))) //Recorro hasta encontrar un globo con el que choque 
 	{
-
 		it++;
 	}
 	if (it != sceneobject.end())
@@ -319,17 +291,17 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		if (tipo == "Butterfly")
 		{
 			Butterfly* but = new Butterfly(this, datos, tex->getTexture(Game::BUTTERFLY), linea);
-			addObject(but);
+			addSceneObject(but);
 		}
 		else if (tipo == "Balloon")
 		{
 			Balloon* bal = new Balloon(this, datos, tex->getTexture(Game::BALLOON), linea);
-			addObject(bal);
+			addSceneObject(bal);
 		}
 		else if (tipo == "Arrow")
 		{
 			Arrow* arrow = new Arrow(this, datos, tex->getTexture(Game::ARROW), linea);
-			addObject(arrow);
+			addSceneObject(arrow);
 		}
 		else if (tipo == "Bow")
 		{
@@ -340,10 +312,10 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		}
 		else
 		{
-			for (auto it = sceneobject.begin(); it != sceneobject.end(); it++)
+			for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
 			{
 				delete* it;
-				it = sceneobject.erase(it);
+				it = gameObjectList.erase(it);
 			}
 			if (bow != nullptr)
 			{
@@ -353,11 +325,14 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		}
 	}
 }
-
 int PlayState::nuevadir()
 {
 	return std::uniform_int_distribution<int>(-1, 1)(randomGenerator);
 
+}
+void PlayState::addSceneObject(SceneObject* obj) {
+	GameState::addObject(obj);
+	sceneobject.push_back(obj);
 }
 void PlayState::GenerarMariposas()
 {
@@ -370,8 +345,60 @@ void PlayState::GenerarMariposas()
 		float velocidad = std::uniform_real_distribution<float>(0.01f, 0.2f)(randomGenerator);
 		Rectangle rectball(Point2D<>(posx, posy), 50, 50);
 		Butterfly* but = new Butterfly(Point2D<>(0, 0), rectball, Point2D<>(velocidad, velocidad), tex->getTexture(Game::BUTTERFLY), cambiotiempo, this);
-		sceneobject.push_back(but);
+		this->addSceneObject(but);
 
 	}
 }
+void PlayState::obliterateObject(list<GameObject*>::iterator &i) {
 
+	auto it = sceneobject.begin();
+	bool found = false;
+	while( it != sceneobject.end() && !found)
+	{
+		found = (*it == *i);
+		//MUY IMPORTANTE, si no lo comprobamos, intentaremos borrar el siguiente al correcto
+		if (!found)
+		{
+			it++;
+		}
+	}
+
+	if (it != sceneobject.end() && found)//it != sceneobject.end())
+	{
+		delete *it;
+		it = sceneobject.erase(it);
+		i = gameObjectList.erase(i);
+	}
+}
+
+void PlayState::RevisarMeta()
+{
+	if (puntuacion >= goal)
+	{
+		level++;
+		if (!(loadLevel((to_string(level) + ".txt"))))
+		{
+			this->getGame()->pushState(new EndState(this->getGame()));
+			
+		}
+		else
+		{
+
+			puntuacion = 0;
+			TimeBalloons = 0;
+			bow->setArrows(arrows);
+			infoBar->PuntosProsimoNivel(to_string(goal), this->getGame()->getTexture(Game::DIGITS));
+
+			
+				for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
+				{
+						obliterateObject(it);	
+				}
+			
+
+			GenerarMariposas();
+
+
+		}
+	}
+}

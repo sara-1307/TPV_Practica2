@@ -10,6 +10,7 @@
 #include "GameError.h"
 #include <sstream>
 #include "PlayState.h"
+#include "MainMenuState.h"
 
 
 
@@ -34,13 +35,13 @@ struct TextureSpec
 
 constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	TextureSpec{"bow.png", 1, 2},
-	{"arrow.png"},{"balloons.png",7,6},{"Dance.png", 1,6},{"digits.png",1,10},{"butterfly.png", 4,10 },{"volverAlMenu.png"},{"salir.png"},{"nuevapartida.png"},{ "cargrapartida.png" },{"continuar.png"}, { "guardarpartida.png" }
+	{"arrow.png"},{"balloons.png",7,6},{"Dance.png", 1,6},{"digits.png",1,10},{"butterfly.png", 4,10 },{"volverAlMenu.png"},{"salir.png"},{"nuevaPartida.png"},{ "cargarPartida.png" },{"continuar.png"}, { "guardarPartida.png" },{"menuBackground.png"}
 };
 void Game::run()
 {
-	PlayState* p = new PlayState(this);
+	GameState* p = new MainMenuState(this);
 	this->pushState(p);
-	while (!empty())
+	while (!empty() && !exit)
 	{
 		float StartTime = SDL_GetTicks();
 
@@ -90,6 +91,7 @@ Game::Game()
 
 	// Configura que se pueden utilizar capas translúcidas
 	// SDL_SetRenderDrawBlendMode(renderer, SDL_BLENDMODE_BLEND);
+	exit = false;
 }
 void Game::borrartextura()
 {
@@ -111,11 +113,15 @@ Game::~Game()
 	
 }
 
+void Game::Exit()
+{
+	this->exit = true;
+}
 void Game::renderGame() const
 {
 	SDL_RenderClear(renderer);
 	this->render();
-	SDL_SetRenderDrawColor(renderer, 1, 1, 1, 255);
+	SDL_SetRenderDrawColor(renderer, r, g, b, a);
 	SDL_RenderPresent(renderer);
 }
 void Game::handlethisEvent() {
@@ -123,80 +129,37 @@ void Game::handlethisEvent() {
 	SDL_Event event;
 	if (SDL_PollEvent(&event))
 	{
-		this->handleEvent(event);
+		if (event.type == SDL_EVENT_QUIT)
+		{
+			Exit();
+		}
+		else
+		{
+			this->handleEvent(event);
+		}
+		
 	}
 }
-//void Game::render() const //Preguntar a ruben porque hay que poner const tambien en el interador 
-//{
-//
-//	SDL_RenderClear(renderer);
-//	SDL_SetRenderDrawColor(renderer, Red, Green, Blue, 255);
-//	if (bow != nullptr)
-//	{
-//		bow->render();
-//
-//	}
-//
-//	for (auto it = gameobjetc.begin(); it != gameobjetc.end(); it++)
-//	{
-//		(*it)->render();
-//	}
-//
-//	for (auto it = sceneobject.begin(); it != sceneobject.end(); it++)
-//	{
-//		(*it)->render();
-//	}
-//
-//	infoBar->render(); 
-//
-//
-//
-//	SDL_RenderPresent(renderer);
-//}
+void Game::setBGcolor(float r, float g, float b,float a) 
+{
+	this->r = r;
+	this->g = g;
+	this->b = b;
+	this->a = a;
+}
 
+SDL_Window* Game::getWindow()
+	{
+	return this->window;
+	}
 
-//Game::update()
-//{
-//
-//	StartTime = SDL_GetTicks();
-//	infoBar->update(arrows, getTexture(ARROW), FRAME_PERIOD, puntuacion);
-//	for (auto it = gameobjetc.begin(); it != gameobjetc.end(); it++)
-//	{
-//		(*it)->update(FRAME_PERIOD);
-//	}
-//	TimeBalloons += FRAME_PERIOD;
-//	if (TimeBalloons >= baldelay)
-//	{
-//		CreateBalloon();
-//		TimeBalloons = 0;
-//	}
-//	// globos
-//
-//	auto it = sceneobject.begin();
-//	while (it != sceneobject.end())
-//	{
-//		if (!(*it)->update(FRAME_PERIOD))
-//		{
-//			delete* it;
-//			it = sceneobject.erase(it);
-//		}
-//		else
-//		{
-//			it++;
-//		}
-//	}
-//
-//	//arco
-//	if (!bow->update(FRAME_PERIOD)) exit = true;
-//
-//
-//
 //	FrameTime = SDL_GetTicks() - StartTime;
 //	if (FrameTime < FRAME_PERIOD)
 //	{
 //		SDL_Delay(FRAME_PERIOD - FrameTime);
 //	}
 //	RevisarMeta();
+// 
 //	if (NMariposa == 0)
 //	{
 //		exit = true;

@@ -117,6 +117,18 @@
     <ClCompile Include="PlayState.cpp">
       <Filter>Archivos de código fuente\ClasesHijas\ClasesState</Filter>
     </ClCompile>
+    <ClCompile Include="PauseState.cpp">
+      <Filter>Archivos de código fuente\ClasesHijas\ClasesState</Filter>
+    </ClCompile>
+    <ClCompile Include="MainMenuState.cpp">
+      <Filter>Archivos de código fuente</Filter>
+    </ClCompile>
+    <ClCompile Include="EndState.cpp">
+      <Filter>Archivos de código fuente</Filter>
+    </ClCompile>
+    <ClCompile Include="fileDialog.cpp">
+      <Filter>Archivos de código fuente\ClasesBase</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Arrow.h">
@@ -190,6 +202,18 @@
     </ClInclude>
     <ClInclude Include="PlayState.h">
       <Filter>Archivos de encabezado\ClasesHijas</Filter>
+    </ClInclude>
+    <ClInclude Include="PauseState.h">
+      <Filter>Archivos de encabezado\ClasesHijas</Filter>
+    </ClInclude>
+    <ClInclude Include="MainMenuState.h">
+      <Filter>Archivos de encabezado</Filter>
+    </ClInclude>
+    <ClInclude Include="fileDialog.h">
+      <Filter>Archivos de código fuente\ClasesBase</Filter>
+    </ClInclude>
+    <ClInclude Include="EndState.h">
+      <Filter>Archivos de código fuente</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>

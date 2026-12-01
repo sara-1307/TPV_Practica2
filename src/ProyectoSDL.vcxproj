@@ -103,7 +103,9 @@
     <ClCompile Include="Bow.cpp" />
     <ClCompile Include="Butterfly.cpp" />
     <ClCompile Include="Button.cpp" />
+    <ClCompile Include="EndState.cpp" />
     <ClCompile Include="EventHandler.cpp" />
+    <ClCompile Include="fileDialog.cpp" />
     <ClCompile Include="FileFormatError.cpp" />
     <ClCompile Include="FileNotFound.cpp" />
     <ClCompile Include="game.cpp" />
@@ -114,7 +116,9 @@
     <ClCompile Include="InfoBar.cpp" />
     <ClCompile Include="Label.cpp" />
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="MainMenuState.cpp" />
     <ClCompile Include="MobileObject.cpp" />
+    <ClCompile Include="PauseState.cpp" />
     <ClCompile Include="PlayState.cpp" />
     <ClCompile Include="Puntuacion.cpp" />
     <ClCompile Include="rectangle.cpp" />
@@ -129,7 +133,9 @@
     <ClInclude Include="Bow.h" />
     <ClInclude Include="Butterfly.h" />
     <ClInclude Include="Button.h" />
+    <ClInclude Include="EndState.h" />
     <ClInclude Include="EventHandler.h" />
+    <ClInclude Include="fileDialog.h" />
     <ClInclude Include="FileFormatError.h" />
     <ClInclude Include="FileNotFound.h" />
     <ClInclude Include="game.h" />
@@ -139,7 +145,9 @@
     <ClInclude Include="gameStateMachine.h" />
     <ClInclude Include="InfoBar.h" />
     <ClInclude Include="Label.h" />
+    <ClInclude Include="MainMenuState.h" />
     <ClInclude Include="MobileObject.h" />
+    <ClInclude Include="PauseState.h" />
     <ClInclude Include="PlayState.h" />
     <ClInclude Include="Puntuacion.h" />
     <ClInclude Include="rectangle.h" />

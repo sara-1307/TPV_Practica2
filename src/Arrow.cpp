@@ -39,7 +39,7 @@ bool Arrow::update(float delta)
 
 	if (position.getTopLeftCorner().getX() > limit)
 	{
-		getState()->DarPuntuacion(asesinados); // Una vez la flecha ya ha salido significa que no puede dar a mas globos por lo que ya se pueden sumar los puntos conseguido con esa flecha
+	 // Una vez la flecha ya ha salido significa que no puede dar a mas globos por lo que ya se pueden sumar los puntos conseguido con esa flecha
 		return false;
 	}
 	else
@@ -49,8 +49,11 @@ bool Arrow::update(float delta)
 
 }
 
+Arrow::~Arrow() {
+	getState()->DarPuntuacion(asesinados);
+}
 Arrow::Arrow(PlayState* game, Texture* tex, Rectangle pos, Point2D<> velocidad) : MobileObject(velocidad, tex, pos, game)
 {
-
+	
 	asesinados = 0;
 }

@@ -4,7 +4,12 @@
 #include "PlayState.h"
 class PauseState : public GameState
 {
+private:
+	Button* button;
+	Button* ExitButton;
+
 public:
-	PauseState(GameState* state);
+	PauseState(Game* game);
+	~PauseState();
 };
 

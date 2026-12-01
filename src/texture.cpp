@@ -16,7 +16,6 @@ SDL_Texture*
 tryLoadTexture(SDL_Renderer* renderer, const char* filename)
 {
 	SDL_Texture* texture = IMG_LoadTexture(renderer, filename);
-
 	if (texture == nullptr)
 		throw "load image texture: "s + filename;
 

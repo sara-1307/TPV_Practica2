@@ -1,4 +1,5 @@
 #include "Button.h"
+#include "EventHandler.h"
 void Button::connect(Callback calback)
 {
 	callbacks.push_back(calback); 
@@ -18,7 +19,9 @@ void Button::handleEvent(const SDL_Event& event)
 		callbacks[i](); 
 	}
 }
-Button::Button(Texture* texture, Rectangle position, GameState* state) : Label( texture, position,  state)
+
+
+Button::Button(Texture* texture, Rectangle position, GameState* state) : Label( texture, position,  state) , EventHandler()
 {
 
 }

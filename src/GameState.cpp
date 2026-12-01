@@ -3,6 +3,7 @@
 Game* GameState::getGame() const {
 	return this->tex;
 }
+GameState::~GameState(){}
  void GameState::addObject(GameObject* obj)
 {
 	 gameObjectList.push_back(obj);
@@ -32,7 +33,6 @@ Game* GameState::getGame() const {
  {
 	 for (auto it = gameObjectList.begin(); it != gameObjectList.end(); ++it)
 	 {
-
 		 (*it)->render();
 	 }
  }

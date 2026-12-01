@@ -18,6 +18,7 @@ protected:
 public:
 
 	GameState(Game* game);
+	virtual ~GameState();
 	virtual void render() const;
 	virtual bool update(float delta);
 	virtual void handleEvent(const SDL_Event&);

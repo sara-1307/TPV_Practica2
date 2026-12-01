@@ -75,11 +75,14 @@ public:
 	bool update(float delta) override; 
 	//void handleEvents();
     void handleEvent(const SDL_Event&) override; 
+	void addSceneObject(SceneObject* obj);
+	void obliterateObject(list<GameObject*>::iterator &i);
 
 	void EscribirDatos(std::ostream& archivo); 
 	void Quitarpuntuación(int point);
 	void DarPuntuacion(int mul);
 	bool loadLevel(string archivo);
+	void RevisarMeta();
 	
 
 	void save();

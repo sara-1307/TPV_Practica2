@@ -4,6 +4,11 @@
 #include "PlayState.h"
 class MainMenuState : public GameState
 {
+private:
+    Button* StartButton;
+    Button* ExitButton;
+    Button* BackGround;
 public:
-    MainMenuState( GameState* state);
+    MainMenuState(Game* game);
+    ~MainMenuState();
 };
