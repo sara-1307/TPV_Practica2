@@ -307,8 +307,6 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		{
 			delete bow;
 			bow = new Bow(this, datos, tex->getTexture(Game::BOW), linea);
-
-
 		}
 		else
 		{
@@ -378,6 +376,7 @@ void PlayState::RevisarMeta()
 		level++;
 		if (!(loadLevel((to_string(level) + ".txt"))))
 		{
+			this->getGame()->popState();
 			this->getGame()->pushState(new EndState(this->getGame()));
 			
 		}
@@ -386,7 +385,6 @@ void PlayState::RevisarMeta()
 			auto it = gameObjectList.begin();
 			while(it != gameObjectList.end())
 			{	
-				std::cout << "MURCIA";
 				delete* it;
 				it = gameObjectList.erase(it);
 				if (it != gameObjectList.end())
@@ -394,12 +392,10 @@ void PlayState::RevisarMeta()
 					++it;
 				}
 			}
-			std::cout << "endmurcia";
 			auto i = sceneobject.begin();
 			while(i != sceneobject.end())
 			{
 
-				std::cout << "ayuda";
 				i = sceneobject.erase(i);
 				if (i != sceneobject.end())
 				{
