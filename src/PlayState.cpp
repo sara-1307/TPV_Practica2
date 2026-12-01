@@ -383,18 +383,42 @@ void PlayState::RevisarMeta()
 		}
 		else
 		{
+			auto it = gameObjectList.begin();
+			while(it != gameObjectList.end())
+			{	
+				std::cout << "MURCIA";
+				delete* it;
+				it = gameObjectList.erase(it);
+				if (it != gameObjectList.end())
+				{
+					++it;
+				}
+			}
+			std::cout << "endmurcia";
+			auto i = sceneobject.begin();
+			while(i != sceneobject.end())
+			{
+
+				std::cout << "ayuda";
+				i = sceneobject.erase(i);
+				if (i != sceneobject.end())
+				{
+					i++;
+				}
+			}
 
 			puntuacion = 0;
 			TimeBalloons = 0;
-			bow->setArrows(arrows);
-			infoBar->PuntosProsimoNivel(to_string(goal), this->getGame()->getTexture(Game::DIGITS));
+			Rectangle rectArco(Point2D<>(100, 100), 100, 100);
+			bow = new Bow(rectArco, this->getGame()->getTexture(Game::BOW), Point2D<>(0, 1), arrows, true, Point2D<>(0, 0), this);
 
+			infoBar = new InfoBar(this->getGame()->getTexture(Game::DIGITS), this->getGame()->getTexture(Game::ARROW), this->getGame()->getTexture(Game::DANCE), arrows, to_string(goal), this);
+			this->gameObjectList.push_back(bow);
+			this->gameObjectList.push_back(infoBar);
+			infoBar->PuntosProsimoNivel(to_string(goal), this->getGame()->getTexture(Game::DIGITS));
 			
-				for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
-				{
-						obliterateObject(it);	
-				}
 			
+				
 
 			GenerarMariposas();
 

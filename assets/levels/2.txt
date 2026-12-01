@@ -3,4 +3,4 @@ bgcolor 135 206 235
 arrows 10
 baldelay 500
 balpoints 10
-goal 10
+goal 1000
