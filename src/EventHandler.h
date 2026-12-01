@@ -4,6 +4,6 @@ class EventHandler
 {
 public:
 	EventHandler();
-	void handleEvent(const SDL_Event&);
+	virtual void handleEvent(const SDL_Event& event);
 };
 

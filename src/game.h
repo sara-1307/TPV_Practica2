@@ -50,6 +50,12 @@ public:
 		DANCE,
 		DIGITS,
 		BUTTERFLY,
+		VOLVERALMENU,
+		SALIR,
+		NUEVAPARTIDA,
+		CARGARPARTIDA,
+		CONTINUAR,
+		GUARDARPARTIDA,
 		NUM_TEXTURES
 	};
 
@@ -64,6 +70,7 @@ private:
 
 public:
 	using GameStateMachine::pushState;
+	using GameStateMachine::replaceState;
 
 	Game();
 	~Game();

@@ -118,7 +118,15 @@ void PlayState::handleEvent(const SDL_Event& event)
 {
 	
 		//while (event)
+		// 
 		//{
+
+	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
+	{
+		getGame()->pushState(new PauseState(this)); //NO puedo mas
+		return;
+	}
+
 			if (event.type == SDL_EVENT_QUIT)
 			{
 				exit = true;

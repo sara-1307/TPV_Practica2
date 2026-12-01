@@ -20,6 +20,7 @@
 #include <algorithm>
 #include <list>
 #include "Butterfly.h"
+#include "PauseState.h"
 #include "FileNotFound.h"
 
 class Bow;

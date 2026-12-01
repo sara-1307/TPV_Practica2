@@ -42,7 +42,10 @@ Game* GameState::getGame() const {
  }
  void GameState::handleEvent(const SDL_Event& event)
  {
-	
+	 for (auto it = eventHandlerList.begin(); it != eventHandlerList.end(); ++it)
+	 {
+		 (*it)->handleEvent(event);
+	 }
  }
 
 

@@ -34,7 +34,7 @@ struct TextureSpec
 
 constexpr array<TextureSpec, Game::NUM_TEXTURES> textureList{
 	TextureSpec{"bow.png", 1, 2},
-	{"arrow.png"},{"balloons.png",7,6},{"Dance.png", 1,6},{"digits.png",1,10},{"butterfly.png", 4,10 },
+	{"arrow.png"},{"balloons.png",7,6},{"Dance.png", 1,6},{"digits.png",1,10},{"butterfly.png", 4,10 },{"volverAlMenu.png"},{"salir.png"},{"nuevapartida.png"},{ "cargrapartida.png" },{"continuar.png"}, { "guardarpartida.png" }
 };
 void Game::run()
 {
