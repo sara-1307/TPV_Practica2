@@ -122,6 +122,7 @@
     <ClCompile Include="PlayState.cpp" />
     <ClCompile Include="Puntuacion.cpp" />
     <ClCompile Include="rectangle.cpp" />
+    <ClCompile Include="Reward.cpp" />
     <ClCompile Include="SceneObject.cpp" />
     <ClCompile Include="SDLError.cpp" />
     <ClCompile Include="texture.cpp" />
@@ -151,6 +152,7 @@
     <ClInclude Include="PlayState.h" />
     <ClInclude Include="Puntuacion.h" />
     <ClInclude Include="rectangle.h" />
+    <ClInclude Include="Reward.h" />
     <ClInclude Include="SceneObject.h" />
     <ClInclude Include="SDLError.h" />
     <ClInclude Include="texture.h" />

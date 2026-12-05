@@ -1,6 +1,7 @@
 #include "Reward.h"
 #include "game.h"
-Reward::Reward(Texture* tex, Rectangle rec, PlayState* game, int color, Point2D<> speed) : MobileObject(speed,tex,rec,game), FrameAnimation(0), TimeAnimation(0.0f), TimeFrame(10.0f)
+
+Reward::Reward(Texture* tex, Rectangle rec, PlayState* game, int color, Point2D<> speed, PowerUp powerup, Type type) : MobileObject(speed,tex,rec,game), FrameAnimation(0), TimeAnimation(0.0f), TimeFrame(10.0f), powerup(powerup),type(type)
 {
  
 }
@@ -12,7 +13,7 @@ void Reward::render()  const
 }
 bool Reward::update(float delta) 
 {
-	constexpr int LimitTime = 10;
+	constexpr int LimitTime = 8;
 		if (TimeAnimation >= TimeFrame)
 		{
 			TimeAnimation = 0;
