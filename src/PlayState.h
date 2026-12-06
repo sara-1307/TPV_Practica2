@@ -40,6 +40,7 @@ private:
 	Bow* bow;
 	int NMariposa;
 
+
 	float baldelay;
 	int cont;
 	int arrows;
@@ -50,6 +51,7 @@ private:
 	int ballpoints;
 	InfoBar* infoBar;
 	float TimeBalloons;
+	int TimeReward;
 	int level = 1;
 	int Red = 0;
 	int Green = 0;
@@ -83,7 +85,10 @@ public:
 	void DarPuntuacion(int mul);
 	bool loadLevel(string archivo);
 	void RevisarMeta();
-	
+	void CrearRecompensa(Rectangle position);
+
+	void EXTRA_ARROWS();
+	void QuitarFlechas(); 
 
 	void save();
 	void cargar();
@@ -91,5 +96,6 @@ public:
 	int nuevadir();
 
 	void GenerarMariposas();
+	bool QuedanFlechas();
 };
 

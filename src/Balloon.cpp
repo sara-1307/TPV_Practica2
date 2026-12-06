@@ -1,9 +1,9 @@
 
 #include "Balloon.h"
+#include "PlayState.h"
 
 
-
-
+class PlayState;
 void Balloon::EscribirDatos(std::ostream& archivo) const
 {
 	archivo << "Balloon ";
@@ -15,13 +15,16 @@ bool Balloon::hit(const Rectangle& obj)
 {
 	if (SceneObject::hit(obj) && !death) // Si me han dado y es la primera vez que me dan
 	{
-
+		 
+		
 		death = true;
 		return true;
 	}
 
 	return false;
 }
+
+
 
 Balloon::Balloon(PlayState* game, std::istream& archivo, Texture* tex, int linea) : MobileObject(game, archivo, tex, linea)
 {
@@ -68,8 +71,10 @@ bool Balloon::update(float delta)
 			}
 			else
 			{
-
+				
+				getState()->CrearRecompensa(position); 
 				return false;
+			
 			}
 		}
 		else

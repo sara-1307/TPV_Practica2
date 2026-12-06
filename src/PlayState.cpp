@@ -8,7 +8,7 @@ constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
 constexpr const char* IMAGE_ROOT = "../assets/images/";
 constexpr const char* LEVEL_ROOT = "../assets/levels/";
 
-
+using PowerUp = std::function<void()>;
 
 PlayState::PlayState(Game* game) : GameState(game)
 {
@@ -25,10 +25,11 @@ PlayState::PlayState(Game* game) : GameState(game)
 
 		throw;
 	}
-
+	TimeReward = 5; 
 
 
 	Rectangle rectArco(Point2D<>(100, 100), 100, 100);
+	 
 	bow = new Bow(rectArco, game->getTexture(Game::BOW), Point2D<>(0, 1), arrows, true, Point2D<>(0, 0), this);
 	cont = deltatime = puntuacion = TimeBalloons = 0; // Se que deltatime no lo uso es porque quiero preguntarle algo a Rubén y lo dejo para cuando lo pregunte
 	infoBar = new InfoBar(game->getTexture(Game::DIGITS), game->getTexture(Game::ARROW), game->getTexture(Game::DANCE), arrows, to_string(goal), this);
@@ -42,6 +43,7 @@ PlayState::PlayState(Game* game) : GameState(game)
 }
 void PlayState::CreateBalloon()
 {
+	
 	int color = std::uniform_int_distribution<int>(0, 5)(randomGenerator);
 	int posx = std::uniform_int_distribution<int>(300, 700)(randomGenerator);
 	float velocidad = std::uniform_real_distribution<float>(0.1f, 0.3f)(randomGenerator);
@@ -49,6 +51,8 @@ void PlayState::CreateBalloon()
 	Balloon* bal = new Balloon(rectball, color, Point2D<>(0, -velocidad), tex->getTexture(Game::BALLOON), this);
 	addSceneObject(bal);
 }
+
+
 PlayState::~PlayState()
 {
 	list<GameObject*>::iterator it = gameObjectList.begin();
@@ -61,6 +65,34 @@ PlayState::~PlayState()
 void PlayState::render() const
 {
 	GameState::render();
+}
+
+void PlayState::QuitarFlechas()
+{
+	arrows--; 
+}
+
+void PlayState::CrearRecompensa(Rectangle position)
+{
+	float probabilidad = std::uniform_real_distribution<float>(0.0f, 1.0f)(randomGenerator);
+	if (probabilidad > 0.3f)
+	{
+		return;
+	}
+	int color = std::uniform_int_distribution<int>(0, 1)(randomGenerator);
+	Rectangle rec(Point2D<>(position.getTopLeftCorner().getX(), position.getTopLeftCorner().getY()), 100, 20);
+	Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
+	
+	if (color = 0)
+	{
+		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 1), [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
+		addSceneObject(reward);
+		
+	}
+
+	
+	
+	
 }
 bool PlayState::update(float delta)
 {
@@ -322,6 +354,10 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 			throw FileFormatError("saved.txt", linea);
 		}
 	}
+}
+void PlayState::EXTRA_ARROWS()
+{ 
+	arrows += 5;
 }
 int PlayState::nuevadir()
 {

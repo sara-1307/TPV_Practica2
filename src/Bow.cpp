@@ -124,7 +124,7 @@ bool Bow::update(float delta)
 	{
 		position = aux;
 	}
-	return NArrow != 0;
+	return getState()->QuedanFlechas();
 
 }
 

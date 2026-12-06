@@ -5,6 +5,7 @@
 #include "MobileObject.h"
 #include <fstream>
 #include "game.h"
+#include "reward.h"
 class Balloon : public MobileObject
 {
 private:
@@ -27,5 +28,6 @@ public:
 	bool getexploto() const;  // nos permite saber si ese globo ha explotado es decir el jugador lo revento
 	void EscribirDatos(std::ostream& archivo) const override; // Escribe los datos del globo
 	Balloon(PlayState* game, std::istream& archivo, Texture* tex, int linea);
+	Reward CrearRecompensa();
 };
 
