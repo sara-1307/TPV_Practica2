@@ -74,16 +74,18 @@ void PlayState::QuitarFlechas()
 
 void PlayState::CrearRecompensa(Rectangle position)
 {
+	
 	float probabilidad = std::uniform_real_distribution<float>(0.0f, 1.0f)(randomGenerator);
 	if (probabilidad > 0.3f) //Si no toca no toco
 	{
-		return;
+		
 	}
-	int color = std::uniform_int_distribution<int>(0, 1)(randomGenerator);
+	int color = std::uniform_int_distribution<int>(0, 1)(randomGenerator); 
+	color = 0;
 	Rectangle rec(Point2D<>(position.getTopLeftCorner().getX(), position.getTopLeftCorner().getY()), 100, 20);
 	Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
 	
-	if (color = 0)
+	if (color == 0)
 	{
 		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 1), [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
 		addSceneObject(reward);

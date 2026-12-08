@@ -28,6 +28,7 @@ public:
     void EscribirDatos(std::ostream& archivo) const override;
     std::string estadoATexto(Type e) const;
     Reward(PlayState* game, std::istream& archivo, Texture* tex, int linea, PowerUp powerup);
+    bool hit(const Rectangle& obj)  override;
 };
 
 

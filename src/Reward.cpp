@@ -6,6 +6,19 @@ Reward::Reward(Texture* tex, Rectangle rec, PlayState* game, int color, Point2D<
  
 }
 
+bool Reward::hit(const Rectangle& obj)  
+{
+	if (SceneObject::hit(obj) && !death) // Si me han dado y es la primera vez que me dan
+	{
+
+		powerup(); 
+
+		death = true;
+		return true;
+	}
+
+	return false;
+}
 
 void Reward::render()  const
 {
@@ -13,6 +26,10 @@ void Reward::render()  const
 }
 bool Reward::update(float delta) 
 {
+	if (death)
+	{
+		return false; 
+	}
 	constexpr int LimitTime = 8;
 		if (TimeAnimation >= TimeFrame)
 		{
@@ -33,7 +50,7 @@ bool Reward::update(float delta)
 		}
 
 		position.move(Speed * delta); 
-		return position.getTopLeftCorner().getY() > Game::WINDOW_HEIGHT - position.getHeight();
+		return position.getTopLeftCorner().getY() < Game::WINDOW_HEIGHT;
 
 }
 std::string Reward::estadoATexto(Type e) const
