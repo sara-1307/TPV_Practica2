@@ -76,7 +76,7 @@ void PlayState::CrearRecompensa(Rectangle position)
 {
 	
 	float probabilidad = std::uniform_real_distribution<float>(0.0f, 1.0f)(randomGenerator);
-	if (probabilidad > 0.3f) //Si no toca no toco
+	if (probabilidad > 0.5f) //Si no toca no toco
 	{
 		
 	}
@@ -376,6 +376,20 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 			delete bow;
 			bow = new Bow(this, datos, tex->getTexture(Game::BOW), linea);
 		}
+		else if (tipo == "EXTRA_ARROWS")
+		{
+			
+			Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
+			Reward* reward = new Reward( this, datos, rewardTexture, linea, [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
+			addSceneObject(reward);
+		}
+		else if (tipo == "LEVEL_UP")
+		{
+
+			Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
+			Reward* reward = new Reward(this, datos, rewardTexture, linea, [this]() { SKIP_LEVEL(); }, Reward::Type::LEVEL_UP);
+			addSceneObject(reward);
+		}
 		else
 		{
 			for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
@@ -466,7 +480,7 @@ void PlayState::RevisarMeta()
 			{
 				delete* it;          
 			}
-			gameObjectList.clear();  // quita de golpe todos los punteros (ya borrados)
+			gameObjectList.clear();  
 			sceneobject.clear();     
 
 			puntuacion = 0;
@@ -475,7 +489,7 @@ void PlayState::RevisarMeta()
 			bow = new Bow(rectArco, this->getGame()->getTexture(Game::BOW), Point2D<>(0, 1), arrows, true, Point2D<>(0, 0), this);
 			infoBar = new InfoBar(this->getGame()->getTexture(Game::DIGITS), this->getGame()->getTexture(Game::ARROW), this->getGame()->getTexture(Game::DANCE), arrows, to_string(goal), this);
 			this->gameObjectList.push_back(bow);
-			//this->gameObjectList.push_back(infoBar);
+			this->gameObjectList.push_back(infoBar);
 			infoBar->PuntosProsimoNivel(to_string(goal), this->getGame()->getTexture(Game::DIGITS));
 			
 			

@@ -69,7 +69,7 @@ void Reward::EscribirDatos(std::ostream& archivo) const
 
 	archivo << " " << color << " " << FrameAnimation << "  "  << "\n";
 }
-Reward::Reward(PlayState* game, std::istream& archivo, Texture* tex, int linea, PowerUp powerup) : MobileObject(game, archivo, tex, linea)
+Reward::Reward(PlayState* game, std::istream& archivo, Texture* tex, int linea, PowerUp powerup, Type type) : MobileObject(game, archivo, tex, linea)
 {
 	if (!(archivo >> color >> FrameAnimation) || color < 0 || color > 1 || FrameAnimation < 0 || FrameAnimation > 8)
 	{
