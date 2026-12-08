@@ -364,7 +364,8 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 }
 void PlayState::EXTRA_ARROWS()
 { 
-	arrows += 5;
+	arrows += 1;
+	infoBar->updatelife();
 }
 int PlayState::nuevadir()
 {
