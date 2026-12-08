@@ -459,7 +459,7 @@ void PlayState::RevisarMeta()
 			{
 				delete* it;          
 			}
-			gameObjectList.clear();  // quita de golpe todos los punteros (ya borrados)
+			gameObjectList.clear();  
 			sceneobject.clear();     
 
 			puntuacion = 0;
