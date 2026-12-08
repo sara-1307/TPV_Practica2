@@ -79,12 +79,12 @@ bool Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 		}
 		else if (event.key.key == SDLK_RIGHT)
 		{
-			if (armed && NArrow != 0)
+			if (armed && getState()->QuedanFlechas())
 			{
 
 				armed = false;
 				this->getState()->addSceneObject(CrearFlecha());
-				NArrow--;
+				
 				return true;
 			}
 		}

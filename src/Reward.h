@@ -27,7 +27,7 @@ public:
     bool update(float delta) override;
     void EscribirDatos(std::ostream& archivo) const override;
     std::string estadoATexto(Type e) const;
-    Reward(PlayState* game, std::istream& archivo, Texture* tex, int linea, PowerUp powerup);
+    Reward(PlayState* game, std::istream& archivo, Texture* tex, int linea, PowerUp powerup, Type type);
     bool hit(const Rectangle& obj)  override;
 };
 

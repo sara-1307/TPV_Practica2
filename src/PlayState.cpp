@@ -76,7 +76,7 @@ void PlayState::CrearRecompensa(Rectangle position)
 {
 	
 	float probabilidad = std::uniform_real_distribution<float>(0.0f, 1.0f)(randomGenerator);
-	if (probabilidad > 0.3f) //Si no toca no toco
+	if (probabilidad > 0.5f) //Si no toca no toco
 	{
 		
 	}
@@ -362,6 +362,13 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		{
 			delete bow;
 			bow = new Bow(this, datos, tex->getTexture(Game::BOW), linea);
+		}
+		else if (tipo == "EXTRA_ARROWS")
+		{
+			
+			Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
+			Reward* reward = new Reward( this, datos, rewardTexture, linea, [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
+			addSceneObject(reward);
 		}
 		else
 		{
