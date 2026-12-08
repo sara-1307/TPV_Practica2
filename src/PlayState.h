@@ -91,8 +91,8 @@ public:
 	void SKIP_LEVEL();
 	void QuitarFlechas(); 
 
-	void save();
-	void cargar();
+	void save(std::string);
+	void cargar(std::string);
 
 	int nuevadir();
 

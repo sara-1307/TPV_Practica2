@@ -1,7 +1,7 @@
 #include "PlayState.h"
-#include "PlayState.h"
 #include "PauseState.h"
 #include "EndState.h"
+#include"fileDialog.h"
 #include "Bow.h"
 constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
 
@@ -170,14 +170,20 @@ void PlayState::handleEvent(const SDL_Event& event)
 				if (event.key.key == SDLK_S &&
 					(event.key.mod & SDL_KMOD_CTRL))
 				{
-	
-					save();
+					FileDialog* f = new FileDialog(this, "../assets/levels/");
+					gameObjectList.push_back(f);
+					f->saveFile([this](std::string archivo) {save(archivo); });
+					std::cout << f;
+					//delete f;
 				}
 				else if (event.key.key == SDLK_O &&
 					(event.key.mod & SDL_KMOD_CTRL))
 				{
-	
-					cargar();
+					FileDialog* f = new FileDialog(this, "../assets/levels/");
+					gameObjectList.push_back(f);
+					f->openFile([this](std::string archivo) {cargar(archivo); });
+					//delete f;
+					
 				}
 			}
 	
@@ -292,9 +298,9 @@ bool PlayState::QuedanFlechas()
 {
 	return arrows != 0; 
 }
-void PlayState::save()
+void PlayState::save(std::string archiv)
 {
-	ofstream out("saved.txt");
+	ofstream out(archiv);
 	EscribirDatos(out);
 	bow->EscribirDatos(out);
 	for (list<SceneObject*>::iterator it = sceneobject.begin(); it != sceneobject.end(); ++it)
@@ -303,13 +309,12 @@ void PlayState::save()
 	}
 
 }
-void PlayState::cargar() // Nota para mi Importante como esto son constructoras lo que estoy usando se llama primero al del padre y leugo al hijo, esto hace que cuando se lea el archivo el padre sea el primero en leer por lo que los atributos se tienen que guardar en el mismo orden de lectura es decir atributos del padre y leugo del hijo, lo pongo porque me implosiono en proyecto 100000 veces por esto y es bueno tenerlo en cosideración en futuro 
+void PlayState::cargar(std::string archiv) // Nota para mi Importante como esto son constructoras lo que estoy usando se llama primero al del padre y leugo al hijo, esto hace que cuando se lea el archivo el padre sea el primero en leer por lo que los atributos se tienen que guardar en el mismo orden de lectura es decir atributos del padre y leugo del hijo, lo pongo porque me implosiono en proyecto 100000 veces por esto y es bueno tenerlo en cosideración en futuro 
 {
-	ifstream archivo("saved.txt");
-
+	ifstream archivo(archiv);
 	if (!archivo.is_open())
 	{
-		throw FileNotFound("saved.txt");
+		throw FileNotFound(archiv);
 	}
 	string tipo;
 	int nivelGuardado;
@@ -319,7 +324,7 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 	archivo >> tipo >> nivelGuardado >> puntuacionGuardada >> flechasGuardadas >> victoriaGuardada;
 	if (!archivo || tipo != "Game")
 	{
-		throw FileFormatError("saved.txt", 1);
+		throw FileFormatError(archiv, 1);
 	}
 	try
 	{
@@ -340,6 +345,7 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		gameObjectList.remove(s);   
 		delete s;                 
 	}
+
 	sceneobject.clear();         
 	level = nivelGuardado;
 	puntuacion = puntuacionGuardada;
@@ -373,8 +379,10 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		}
 		else if (tipo == "Bow")
 		{
+			gameObjectList.remove(bow);
 			delete bow;
 			bow = new Bow(this, datos, tex->getTexture(Game::BOW), linea);
+			gameObjectList.push_back(bow);
 		}
 		else if (tipo == "EXTRA_ARROWS")
 		{
@@ -392,6 +400,7 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		}
 		else
 		{
+			
 			for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
 			{
 				delete* it;

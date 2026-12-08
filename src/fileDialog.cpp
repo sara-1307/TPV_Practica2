@@ -79,6 +79,9 @@ FileDialog::update(float delta)
 		callback(lastPath);
 		callback = nullptr;
 	}
-
 	return true;
+}
+
+void FileDialog::EscribirDatos(std::ostream& archivo)const {
+
 }
