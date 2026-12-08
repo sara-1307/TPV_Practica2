@@ -75,7 +75,7 @@ void PlayState::QuitarFlechas()
 void PlayState::CrearRecompensa(Rectangle position)
 {
 	float probabilidad = std::uniform_real_distribution<float>(0.0f, 1.0f)(randomGenerator);
-	if (probabilidad > 0.3f)
+	if (probabilidad > 0.3f) //Si no toca no toco
 	{
 		return;
 	}
@@ -257,6 +257,11 @@ bool PlayState::checkCollision(const Rectangle& rect)
 		return true;
 	}
 	return false;
+}
+
+bool PlayState::QuedanFlechas()
+{
+	return arrows != 0; 
 }
 void PlayState::save()
 {
