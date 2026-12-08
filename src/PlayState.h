@@ -88,6 +88,7 @@ public:
 	void CrearRecompensa(Rectangle position);
 
 	void EXTRA_ARROWS();
+	void SKIP_LEVEL();
 	void QuitarFlechas(); 
 
 	void save();

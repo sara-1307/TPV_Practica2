@@ -85,16 +85,29 @@ void PlayState::CrearRecompensa(Rectangle position)
 	Rectangle rec(Point2D<>(position.getTopLeftCorner().getX(), position.getTopLeftCorner().getY()), 50, 30);
 	Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
 	
-	if (color == 0)
+	switch(color){
+	
+	case 0:
 	{
 		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 0.01f), [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
 		addSceneObject(reward);
-		
+		break;
 	}
+	case 1:
+	{
+		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 0.01f), [this]() { SKIP_LEVEL(); }, Reward::Type::EXTRA_ARROWS);
+		addSceneObject(reward);
+		break;
+	}
+	default:break;
+	}
+		
+	
+}
 
-	
-	
-	
+void PlayState::SKIP_LEVEL()
+{
+	puntuacion = goal;
 }
 bool PlayState::update(float delta)
 {
@@ -381,6 +394,7 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 void PlayState::EXTRA_ARROWS()
 { 
 	arrows += 1;
+	bow->setArrows(arrows);
 	infoBar->updatelife();
 }
 int PlayState::nuevadir()
@@ -394,7 +408,7 @@ void PlayState::addSceneObject(SceneObject* obj) {
 }
 void PlayState::GenerarMariposas()
 {
-	;
+	
 	for (int i = 0; i < NMariposa; i++)
 	{
 		int posx = std::uniform_int_distribution<int>(100, 500)(randomGenerator);
@@ -459,7 +473,6 @@ void PlayState::RevisarMeta()
 			TimeBalloons = 0;
 			Rectangle rectArco(Point2D<>(100, 100), 100, 100);
 			bow = new Bow(rectArco, this->getGame()->getTexture(Game::BOW), Point2D<>(0, 1), arrows, true, Point2D<>(0, 0), this);
-
 			infoBar = new InfoBar(this->getGame()->getTexture(Game::DIGITS), this->getGame()->getTexture(Game::ARROW), this->getGame()->getTexture(Game::DANCE), arrows, to_string(goal), this);
 			this->gameObjectList.push_back(bow);
 			//this->gameObjectList.push_back(infoBar);

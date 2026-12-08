@@ -15,8 +15,6 @@ bool Balloon::hit(const Rectangle& obj)
 {
 	if (SceneObject::hit(obj) && !death) // Si me han dado y es la primera vez que me dan
 	{
-		 
-		
 		death = true;
 		return true;
 	}
