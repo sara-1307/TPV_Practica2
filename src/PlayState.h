@@ -93,6 +93,8 @@ public:
 
 	void save(std::string);
 	void cargar(std::string);
+	void loadFromOutside();
+	void saveFromOutside();
 
 	int nuevadir();
 

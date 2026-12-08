@@ -6,6 +6,7 @@ class MainMenuState : public GameState
 {
 private:
     Button* StartButton;
+    Button* LoadButton;
     Button* ExitButton;
     Button* BackGround;
 public:

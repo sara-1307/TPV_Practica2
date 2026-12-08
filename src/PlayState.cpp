@@ -162,7 +162,7 @@ void PlayState::handleEvent(const SDL_Event& event)
 {
 	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
 	{
-		getGame()->pushState(new PauseState(this->getGame())); //NO puedo mas
+		getGame()->pushState(new PauseState(this->getGame(),this)); //NO puedo mas
 		return;
 	}
 			else if (event.type == SDL_EVENT_KEY_DOWN)
@@ -194,6 +194,17 @@ void PlayState::handleEvent(const SDL_Event& event)
 				arrows--;
 			}
 		//}
+}
+void PlayState::loadFromOutside()
+{
+	FileDialog* f = new FileDialog(this, "../assets/levels/");
+	gameObjectList.push_back(f);
+	f->openFile([this](std::string archivo) {cargar(archivo); });
+}
+void PlayState::saveFromOutside() {
+	FileDialog* f = new FileDialog(this, "../assets/levels/");
+	gameObjectList.push_back(f);
+	f->openFile([this](std::string archivo) {cargar(archivo); });
 }
 void PlayState::EscribirDatos(std::ostream& archivo)
 {
