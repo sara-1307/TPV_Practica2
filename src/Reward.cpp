@@ -1,7 +1,7 @@
 #include "Reward.h"
 #include "game.h"
 
-Reward::Reward(Texture* tex, Rectangle rec, PlayState* game, int color, Point2D<> speed, PowerUp powerup, Type type) : MobileObject(speed,tex,rec,game), FrameAnimation(0), TimeAnimation(0.0f), TimeFrame(10.0f), powerup(powerup),type(type)
+Reward::Reward(Texture* tex, Rectangle rec, PlayState* game, int color, Point2D<> speed, PowerUp powerup, Type type) : MobileObject(speed,tex,rec,game), FrameAnimation(0), TimeAnimation(0.0f), TimeFrame(10.0f), powerup(powerup),type(type),color(color)
 {
  
 }

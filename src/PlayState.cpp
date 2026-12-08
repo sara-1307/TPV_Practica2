@@ -81,13 +81,13 @@ void PlayState::CrearRecompensa(Rectangle position)
 		
 	}
 	int color = std::uniform_int_distribution<int>(0, 1)(randomGenerator); 
-	color = 0;
-	Rectangle rec(Point2D<>(position.getTopLeftCorner().getX(), position.getTopLeftCorner().getY()), 100, 20);
+	
+	Rectangle rec(Point2D<>(position.getTopLeftCorner().getX(), position.getTopLeftCorner().getY()), 50, 30);
 	Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
 	
 	if (color == 0)
 	{
-		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 1), [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
+		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 0.01f), [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
 		addSceneObject(reward);
 		
 	}
@@ -101,13 +101,28 @@ bool PlayState::update(float delta)
 	//Preguntar como seguir heredando el gamestate
      //GameState::update(delta); 
 	 	infoBar->update(arrows, this->getGame()->getTexture(Game::ARROW), delta, puntuacion);
-	 	for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
-	 	{
+		auto it = gameObjectList.begin(); 
+		while (it != gameObjectList.end())
+		{
+			
 			if (!(*it)->update(FRAME_PERIOD))
 			{
-				obliterateObject(it);
+				if (*it == bow)
+				{
+					getGame()->Exit();
+					return false;
+				}
+				else
+				{
+					obliterateObject(it);
+				}
 			}
-	 	}
+			else
+			{
+				it++;
+			}
+		}
+	 	
 	 	TimeBalloons += FRAME_PERIOD;
 	 	if (TimeBalloons >= baldelay)
 	 	{
@@ -115,8 +130,7 @@ bool PlayState::update(float delta)
 	 		TimeBalloons = 0;
 	 	}
 	 
-	 	//arco
-	 	if (!bow->update(FRAME_PERIOD)) this->getGame()->Exit();
+	 	
 	 
 	 	FrameTime = SDL_GetTicks() - StartTime;
 	 	if (FrameTime < FRAME_PERIOD)
@@ -308,18 +322,20 @@ void PlayState::cargar() // Nota para mi Importante como esto son constructoras 
 		throw;
 	}
 	archivo.ignore(numeric_limits<streamsize>::max(), '\n'); // Por los saltos de lineas que se quedaba sin saltar y me estaba dando demasiados problemas 
+	for (SceneObject* s : sceneobject)
+	{
+		gameObjectList.remove(s);   
+		delete s;                 
+	}
+	sceneobject.clear();         
 	level = nivelGuardado;
 	puntuacion = puntuacionGuardada;
 	arrows = flechasGuardadas;
 	ganaste = victoriaGuardada;
-	auto it = sceneobject.begin();
+
 	int linea = 1;
-	while (it != sceneobject.end())
-	{
-		delete* it;
-		it = sceneobject.erase(it);
-	}
 	string contenido;
+
 	while (getline(archivo, contenido)) // Super util te consigue tal cual la linea 
 	{
 		linea++;
@@ -391,26 +407,31 @@ void PlayState::GenerarMariposas()
 
 	}
 }
-void PlayState::obliterateObject(list<GameObject*>::iterator &i) {
+void PlayState::obliterateObject(list<GameObject*>::iterator &i) // No em mates alez
+{
 
+	GameObject* obj = *i;
+
+	
+	i = gameObjectList.erase(i);
+
+	
 	auto it = sceneobject.begin();
-	bool found = false;
-	while( it != sceneobject.end() && !found)
+
+	while (it != sceneobject.end())
 	{
-		found = (*it == *i);
-		//MUY IMPORTANTE, si no lo comprobamos, intentaremos borrar el siguiente al correcto
-		if (!found)
+		if (*it == obj)
+		{
+			it = sceneobject.erase(it);
+		}
+		else
 		{
 			it++;
 		}
 	}
 
-	if (it != sceneobject.end() && found)//it != sceneobject.end())
-	{
-		delete *it;
-		it = sceneobject.erase(it);
-		i = gameObjectList.erase(i);
-	}
+	
+	delete obj;
 }
 
 void PlayState::RevisarMeta()
@@ -426,26 +447,13 @@ void PlayState::RevisarMeta()
 		}
 		else
 		{
-			auto it = gameObjectList.begin();
-			while(it != gameObjectList.end())
-			{	
-				delete* it;
-				it = gameObjectList.erase(it);
-				if (it != gameObjectList.end())
-				{
-					++it;
-				}
-			}
-			auto i = sceneobject.begin();
-			while(i != sceneobject.end())
+			
+			for (auto it = gameObjectList.begin(); it != gameObjectList.end(); ++it)
 			{
-
-				i = sceneobject.erase(i);
-				if (i != sceneobject.end())
-				{
-					i++;
-				}
+				delete* it;          
 			}
+			gameObjectList.clear();  // quita de golpe todos los punteros (ya borrados)
+			sceneobject.clear();     
 
 			puntuacion = 0;
 			TimeBalloons = 0;
@@ -454,7 +462,7 @@ void PlayState::RevisarMeta()
 
 			infoBar = new InfoBar(this->getGame()->getTexture(Game::DIGITS), this->getGame()->getTexture(Game::ARROW), this->getGame()->getTexture(Game::DANCE), arrows, to_string(goal), this);
 			this->gameObjectList.push_back(bow);
-			this->gameObjectList.push_back(infoBar);
+			//this->gameObjectList.push_back(infoBar);
 			infoBar->PuntosProsimoNivel(to_string(goal), this->getGame()->getTexture(Game::DIGITS));
 			
 			
