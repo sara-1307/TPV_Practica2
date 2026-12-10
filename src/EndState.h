@@ -5,9 +5,8 @@
 class EndState: public GameState
 {
 private:
-	Button* button;
 public:
-	EndState(Game* state);
+	EndState(Game* state,int puntos,int nivel);
 	~EndState();
 };
 

@@ -3,7 +3,14 @@
 Game* GameState::getGame() const {
 	return this->tex;
 }
-GameState::~GameState(){}
+GameState::~GameState(){
+	list<GameObject*>::iterator it = this->gameObjectList.begin();
+	while (it != this->gameObjectList.end())
+	{
+		delete* it;
+		it = this->gameObjectList.erase(it);
+	}
+}
  void GameState::addObject(GameObject* obj)
 {
 	 gameObjectList.push_back(obj);

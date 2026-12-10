@@ -33,6 +33,7 @@ protected:
 
 private:
 
+	int totalPoints = 0;
 	bool exit;
 	float StartTime = 0;
 	float FrameTime = 0;

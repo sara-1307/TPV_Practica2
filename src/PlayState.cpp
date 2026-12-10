@@ -55,12 +55,7 @@ void PlayState::CreateBalloon()
 
 PlayState::~PlayState()
 {
-	list<GameObject*>::iterator it = gameObjectList.begin();
-	while (it != gameObjectList.end())
-	{
-		delete* it;
-		it = gameObjectList.erase(it);
-	}
+	//NO LLAMAR DE NUEVO AL DESTRUCOR DE GAMESTATE, YA LO HACE SOLITO
 }
 void PlayState::render() const
 {
@@ -208,7 +203,7 @@ void PlayState::saveFromOutside() {
 }
 void PlayState::EscribirDatos(std::ostream& archivo)
 {
-	archivo << "Game " << level << " " << puntuacion << " " << arrows << " " << ganaste << "\n";
+	archivo << "Game " << level << " " << puntuacion << " " << arrows << " " << ganaste <<" "<< totalPoints << "\n";
 }
 void PlayState::Quitarpuntuación(int point)
 {
@@ -227,6 +222,7 @@ void PlayState::DarPuntuacion(int mul)
 		extra = 1 * mul; // Te sumo la cantidad de globos extras que has destruido con la misma flecha 
 	}
 	puntuacion += ballpoints * mul + extra;
+	this->totalPoints += ballpoints * mul + extra;
 	std::cout << puntuacion; 
 
 }
@@ -330,9 +326,10 @@ void PlayState::cargar(std::string archiv) // Nota para mi Importante como esto 
 	string tipo;
 	int nivelGuardado;
 	int puntuacionGuardada;
+	int puntuacionTotalGuardada;
 	int flechasGuardadas;
 	bool victoriaGuardada;
-	archivo >> tipo >> nivelGuardado >> puntuacionGuardada >> flechasGuardadas >> victoriaGuardada;
+	archivo >> tipo >> nivelGuardado >> puntuacionGuardada >> flechasGuardadas >> victoriaGuardada >> puntuacionTotalGuardada;
 	if (!archivo || tipo != "Game")
 	{
 		throw FileFormatError(archiv, 1);
@@ -360,6 +357,7 @@ void PlayState::cargar(std::string archiv) // Nota para mi Importante como esto 
 	sceneobject.clear();         
 	level = nivelGuardado;
 	puntuacion = puntuacionGuardada;
+	totalPoints = puntuacionTotalGuardada;
 	arrows = flechasGuardadas;
 	ganaste = victoriaGuardada;
 
@@ -428,7 +426,6 @@ void PlayState::cargar(std::string archiv) // Nota para mi Importante como esto 
 void PlayState::EXTRA_ARROWS()
 { 
 	arrows += 1;
-	bow->setArrows(arrows);
 	infoBar->updatelife();
 }
 int PlayState::nuevadir()
@@ -490,7 +487,7 @@ void PlayState::RevisarMeta()
 		if (!(loadLevel((to_string(level) + ".txt"))))
 		{
 			this->getGame()->popState();
-			this->getGame()->pushState(new EndState(this->getGame()));
+			this->getGame()->pushState(new EndState(this->getGame(),this->totalPoints,this->level));
 			
 		}
 		else

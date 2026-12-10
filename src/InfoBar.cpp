@@ -1,4 +1,5 @@
 #include "InfoBar.h"
+#include "Puntuacion.h"
 #include "PlayState.h"
 
 InfoBar::InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int flechas, string objetivo, PlayState* game) : GameObject(game)

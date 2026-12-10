@@ -4,12 +4,12 @@ MainMenuState::MainMenuState(Game* game)
     : GameState(game)
 {
     this->getGame()->getTexture(this->getGame()->FONDOMENU);
-    this->StartButton = new Button(getGame()->getTexture(Game::NUEVAPARTIDA), Rectangle(Point2D<>((Game::WINDOW_WIDTH / 2) - 100, Game::WINDOW_HEIGHT / 2), 236, 48), this);
-    this->LoadButton = new Button( getGame()->getTexture(Game::CARGARPARTIDA), Rectangle(Point2D<>((Game::WINDOW_WIDTH/2)-100, (Game::WINDOW_HEIGHT / 2) +50), 250, 48), this);
-    this->ExitButton = new Button(getGame()->getTexture(Game::SALIR), Rectangle(Point2D<>((Game::WINDOW_WIDTH / 2) - 100, (Game::WINDOW_HEIGHT / 2)+150), 73, 48), this);
+    Button* StartButton = new Button(getGame()->getTexture(Game::NUEVAPARTIDA), Rectangle(Point2D<>((Game::WINDOW_WIDTH / 2) - 100, Game::WINDOW_HEIGHT / 2), 236, 48), this);
+    Button* LoadButton = new Button( getGame()->getTexture(Game::CARGARPARTIDA), Rectangle(Point2D<>((Game::WINDOW_WIDTH/2)-100, (Game::WINDOW_HEIGHT / 2) +50), 250, 48), this);
+    Button* ExitButton = new Button(getGame()->getTexture(Game::SALIR), Rectangle(Point2D<>((Game::WINDOW_WIDTH / 2) - 100, (Game::WINDOW_HEIGHT / 2)+150), 73, 48), this);
     //this->LoadButton = new Button(getGame()->getTexture(Game::SALIR), Rectangle(Point2D<>((Game::WINDOW_WIDTH / 2) - 100, (Game::WINDOW_HEIGHT / 2) + 50), 73, 48), this);
     //SOLUCION TEMPORAL HASTA SABER QUE USAR PARA PONER EL FONDO
-    this->BackGround = new Button(getGame()->getTexture(Game::FONDOMENU), Rectangle(Point2D<>(0,0), Game::WINDOW_WIDTH, Game::WINDOW_HEIGHT), this);
+    Label* BackGround = new Label(getGame()->getTexture(Game::FONDOMENU), Rectangle(Point2D<>(0,0), Game::WINDOW_WIDTH, Game::WINDOW_HEIGHT),this);
     StartButton->connect([this]()
         {
             getGame()->pushState(new PlayState(getGame()));
@@ -35,13 +35,4 @@ MainMenuState::MainMenuState(Game* game)
     addEventListener(LoadButton);
 }
 MainMenuState::~MainMenuState() {
-    delete StartButton;
-    StartButton = nullptr;
-    delete LoadButton;
-    LoadButton = nullptr;
-    delete ExitButton;
-    ExitButton = nullptr;
-    delete BackGround;
-    BackGround = nullptr;
-
 }

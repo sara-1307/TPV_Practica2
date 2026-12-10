@@ -43,6 +43,7 @@ float Bow::GetArrowSpeed() const
 }
 void Bow::setArrows(int arrows)
 {
+	std::cout << "ARROWS" << this->NArrow<<std::endl;
 	this->NArrow = arrows;
 }
 Arrow* Bow::CrearFlecha()
@@ -81,7 +82,7 @@ bool Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 		{
 			if (armed && getState()->QuedanFlechas())
 			{
-
+				
 				armed = false;
 				this->getState()->addSceneObject(CrearFlecha());
 				
