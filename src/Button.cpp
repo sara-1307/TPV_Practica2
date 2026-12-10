@@ -4,26 +4,48 @@ void Button::connect(Callback calback)
 {
 	callbacks.push_back(calback); 
 }
+void Button::ResaltarBoton() {
+	if (!this->marcado)
+	{
+		this->position = this->position.scaled(1.2,1.2);
+		this->marcado = true;
+	}
+}
+void Button::DesmarcarBoton() {
+	if (this->marcado) {
+		this->position = this->position.scaled(0.85, 0.85);
+		this->marcado = false;
+	}
+}
 void Button::handleEvent(const SDL_Event& event)
 {
-	if (event.type != SDL_EVENT_MOUSE_BUTTON_DOWN)
+
+	
+	if ((position.isInside({ event.button.x, event.button.y })))
 	{
-		return; 
+		
+		this->ResaltarBoton();
+		if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN)
+		{
+			
+			for (int i = 0; i < callbacks.size(); i++)
+			{
+				callbacks[i]();
+			}
+		}
 	}
-	if (!(position.isInside({ event.button.x, event.button.y })))
+	else
 	{
-		return; 
+		this->DesmarcarBoton();
 	}
-	for (int i = 0; i < callbacks.size(); i++)
-	{
-		callbacks[i](); 
-	}
+	
+	
 }
 
 
 Button::Button(Texture* texture, Rectangle position, GameState* state) : Label( texture, position,  state) , EventHandler()
 {
-
+	this->marcado = false;
 }
 
 void Button::render() const

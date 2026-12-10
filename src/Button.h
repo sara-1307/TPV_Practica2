@@ -14,7 +14,11 @@ public:
 	void render()  const override;
 	bool update(float delta) override; 
 	void EscribirDatos(std::ostream& archivo) const override;
+	void ResaltarBoton();
+	void DesmarcarBoton();
 private:
 	std::vector<Callback> callbacks;
+	bool marcado;
+	
 };
 

@@ -14,6 +14,7 @@ MainMenuState::MainMenuState(Game* game)
         {
             getGame()->pushState(new PlayState(getGame()));
         });
+ 
     LoadButton->connect([this]()
         {
             PlayState* p = new PlayState(getGame());
