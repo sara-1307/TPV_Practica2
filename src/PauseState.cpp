@@ -28,7 +28,7 @@ PauseState::PauseState(Game* game,PlayState* thisGame) : GameState(game)
     this->Save = new Button(getGame()->getTexture(Game::GUARDARPARTIDA), Rectangle(Point2D<>((Game::WINDOW_WIDTH / 2) - 100, (Game::WINDOW_HEIGHT / 2) + 150), 250, 48), this);
     this->Save->connect([this]()
         {
-            this->thisGame->loadFromOutside();
+            this->thisGame->saveFromOutside();
             this->getGame()->popState();
         });
 

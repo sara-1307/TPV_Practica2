@@ -204,7 +204,7 @@ void PlayState::loadFromOutside()
 void PlayState::saveFromOutside() {
 	FileDialog* f = new FileDialog(this, "../assets/levels/");
 	gameObjectList.push_back(f);
-	f->openFile([this](std::string archivo) {cargar(archivo); });
+	f->saveFile([this](std::string archivo) {save(archivo); });
 }
 void PlayState::EscribirDatos(std::ostream& archivo)
 {
