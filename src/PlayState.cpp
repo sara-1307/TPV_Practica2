@@ -87,13 +87,13 @@ void PlayState::CrearRecompensa(Rectangle position)
 	
 	switch(color){
 	
-	case 0:
+	case 1:
 	{
 		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 0.01f), [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
 		addSceneObject(reward);
 		break;
 	}
-	case 1:
+	case 0:
 	{
 		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 0.01f), [this]() { SKIP_LEVEL(); }, Reward::Type::EXTRA_ARROWS);
 		addSceneObject(reward);

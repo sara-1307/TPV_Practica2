@@ -6,9 +6,7 @@ EndState::EndState( Game* state)
 
     button->connect([this]()
         {
-            
             getGame()->popState();
-            
         });
 
     addObject(button);
