@@ -91,7 +91,7 @@ void PlayState::CrearRecompensa(Rectangle position)
 	}
 	case 0:
 	{
-		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 0.01f), [this]() { SKIP_LEVEL(); }, Reward::Type::EXTRA_ARROWS);
+		Reward* reward = new Reward(rewardTexture, rec, this, color, Point2D<>(0, 0.01f), [this]() { SKIP_LEVEL(); }, Reward::Type::LEVEL_UP);
 		addSceneObject(reward);
 		break;
 	}
@@ -204,8 +204,8 @@ void PlayState::loadFromOutside()
 	/*FileDialog* f = new FileDialog(this, "../assets/levels/");
 	gameObjectList.push_back(f);
 	f->openFile([this](std::string archivo) {cargar(archivo); });*/
-	getGame()->pushState(new DialogState(getGame(), this, DialogState::Mode::Open,
-		[this](std::string a) { cargar(a); }));
+	getGame()->pushState(new DialogState(getGame(), this, DialogState::Mode::Open, // He creado un estado que es el de abrir la ventanita aunque podria heredar el pausestate  y simplemente	qe gestionas la ventana pero ya no puedo maaaasssss
+     [this](std::string a) { cargar(a); }));
 }
 void PlayState::saveFromOutside() {
 	getGame()->pushState(new DialogState(getGame(), this, DialogState::Mode::Save,
@@ -288,6 +288,7 @@ bool PlayState::loadLevel(string archivo)
 		}
 		if (archi.fail())
 		{
+			
 			archi.close();
 			throw FileFormatError(archivo, line);
 		}
@@ -423,16 +424,8 @@ void PlayState::cargar(std::string archiv) // Nota para mi Importante como esto 
 			}
 			else
 			{
-
-				for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
-				{
-					delete* it;
-					it = gameObjectList.erase(it);
-				}
-				if (bow != nullptr)
-				{
-					delete bow;
-				}
+				
+				
 				throw FileFormatError(archiv, linea);
 			}
 		}
@@ -462,10 +455,29 @@ int PlayState::nuevadir()
 	return std::uniform_int_distribution<int>(-1, 1)(randomGenerator);
 
 }
-void PlayState::addSceneObject(SceneObject* obj) {
+void PlayState::addSceneObject(SceneObject* obj)
+{
 	GameState::addObject(obj);
 	sceneobject.push_back(obj);
+	obj->setListIterator(std::prev(sceneobject.end()));   //El ultimo siempre va a ser el que acabo de meter
 }
+
+void PlayState::removeObject(std::list<SceneObject*>::iterator it)
+{
+	sceneobject.erase(it);
+}
+
+void PlayState::obliterateObject(list<GameObject*>::iterator& i)
+{
+	GameObject* obj = *i;
+	i = gameObjectList.erase(i);
+	obj->removeFromScene();   // lo saca de sceneobject sin recorrer la lista
+	delete obj;               // siempre después de quitarlo
+}
+//void PlayState::addSceneObject(SceneObject* obj) { version antigua
+//	GameState::addObject(obj);
+//	sceneobject.push_back(obj);
+//}
 void PlayState::GenerarMariposas()
 {
 	
@@ -481,32 +493,32 @@ void PlayState::GenerarMariposas()
 
 	}
 }
-void PlayState::obliterateObject(list<GameObject*>::iterator &i) // No em mates alez
-{
-
-	GameObject* obj = *i;
-
-	
-	i = gameObjectList.erase(i);
-
-	
-	auto it = sceneobject.begin();
-
-	while (it != sceneobject.end())
-	{
-		if (*it == obj)
-		{
-			it = sceneobject.erase(it);
-		}
-		else
-		{
-			it++;
-		}
-	}
-
-	
-	delete obj;
-}
+//void PlayState::obliterateObject(list<GameObject*>::iterator &i) // No em mates alez version lineal
+//{
+//
+//	GameObject* obj = *i;
+//
+//	
+//	i = gameObjectList.erase(i);
+//
+//	
+//	auto it = sceneobject.begin();
+//
+//	while (it != sceneobject.end())
+//	{
+//		if (*it == obj)
+//		{
+//			it = sceneobject.erase(it);
+//		}
+//		else
+//		{
+//			it++;
+//		}
+//	}
+//
+//	
+//	delete obj;
+//}
 
 void PlayState::RevisarMeta()
 {

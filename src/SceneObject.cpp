@@ -14,6 +14,21 @@ void SceneObject::EscribirDatos(std::ostream& archivo) const
 		<< position.getHeight() << " " << death << " ";
 }
 
+void SceneObject::setListIterator(std::list<SceneObject*>::iterator it)
+{
+	listIt = it;
+	enLista = true;
+}
+
+void SceneObject::removeFromScene()
+{
+	if (enLista)
+	{
+		getState()->removeObject(listIt);
+		enLista = false;
+	}
+}
+
 PlayState* SceneObject::getState() const 
 {
 	return static_cast<PlayState*>(state);

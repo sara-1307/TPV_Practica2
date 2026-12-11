@@ -70,14 +70,14 @@ std::string Reward::estadoATexto(Type e) const
 void Reward::EscribirDatos(std::ostream& archivo) const
 { 
 	
-	archivo << estadoATexto(type);
+	archivo << estadoATexto(type)<<" ";
  	MobileObject::EscribirDatos(archivo);
 
 	archivo << " " << color << " " << FrameAnimation << "  "  << "\n";
 }
 Reward::Reward(PlayState* game, std::istream& archivo, Texture* tex, int linea, PowerUp powerup, Type type) : MobileObject(game, archivo, tex, linea)
 {
-	if (!(archivo >> color >> FrameAnimation) || color < 0 || color > 1 || FrameAnimation < 0 || FrameAnimation > 8)
+	if (!(archivo >> color >> FrameAnimation) || color < 0 || color > 1 || FrameAnimation < 0 || FrameAnimation > 9)
 	{
 		throw FileFormatError("saved.txt", linea);
 	}

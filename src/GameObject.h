@@ -14,6 +14,7 @@ public:
 	virtual void EscribirDatos(std::ostream& archivo) const = 0;
 	GameObject(GameState* game);
 	virtual ~GameObject() = default;
+	virtual void removeFromScene();
 
 
 };

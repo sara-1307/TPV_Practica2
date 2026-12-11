@@ -26,7 +26,7 @@ bool Balloon::hit(const Rectangle& obj)
 
 Balloon::Balloon(PlayState* game, std::istream& archivo, Texture* tex, int linea) : MobileObject(game, archivo, tex, linea)
 {
-	if (!(archivo >> color >> FrameAnimation) || color < 0 || color > 7 || FrameAnimation < 0 || FrameAnimation > 6)
+	if (!(archivo >> color >> FrameAnimation) || color < 0 || color > 7 || FrameAnimation < 0 || FrameAnimation > 7)
 	{
 		throw FileFormatError("saved.txt", linea);
 	}

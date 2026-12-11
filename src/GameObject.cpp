@@ -9,3 +9,5 @@ GameObject::GameObject(GameState* game)
 {
 	this->state = game;
 }
+
+void GameObject::removeFromScene() {}

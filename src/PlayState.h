@@ -90,6 +90,7 @@ public:
 	bool loadLevel(string archivo);
 	void RevisarMeta();
 	void CrearRecompensa(Rectangle position);
+	void removeObject(std::list<SceneObject*>::iterator it); 
 
 	void EXTRA_ARROWS();
 	void SKIP_LEVEL();
