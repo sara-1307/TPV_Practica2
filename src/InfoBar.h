@@ -1,28 +1,26 @@
 #pragma once
 #include "Vidas.h"
 #include "Puntuacion.h"
-#include "GameObject.h"
+#include "SceneObject.h"
 #include <vector>
 #include <string>
 using namespace std;
-class InfoBar : public GameObject
+
+class InfoBar : public SceneObject
 {
 private:
 	std::vector<Vidas> Lifes;
 	std::vector<Puntuacion> Point;
-	
+	Texture* texVidas;     // para crear vidas nuevas desde update
+	Texture* texPuntos;
+
 public:
 	InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int Arrows, string objetive, PlayState* game);
 	void render() const override;
-	void updatelife(); // Actualizamos las vidad del jugador
-	void updatepoint(int point);  // actualizamos los puntos
-	void showanimation(float delta);  // mostrarmos animacion
-	void update(int arrows, Texture* texvidas, float delta, int point); // Actualizar
-	bool  update(float delta) override;
-	void PuntosProsimoNivel(string objetive, Texture* texpunt); // Para cuando leeamos un nuevo nivel
-
+	bool update(float delta) override;
+	bool hit(const Rectangle&) override { return false; }  // por si acaso, que no sea golpeable que ya veo que se lia
+	void updatelife();
+	void updatepoint(int point);
+	void PuntosProsimoNivel(string objetive, Texture* texpunt);
 	void EscribirDatos(std::ostream& archivo) const override;
-
-
 };
-

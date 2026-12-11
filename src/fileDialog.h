@@ -20,17 +20,26 @@ class FileDialog : public GameObject
 {
 public:
 	using Callback = std::function<void(std::string)>;
+	using CloseCallback = std::function<void()>;
+
 
 private:
 	std::string lastPath;
 	std::atomic<bool> ready;
 	Callback callback;
+	CloseCallback onClose;
+
+	
 
 	std::vector<SDL_DialogFileFilter> filters;
 
 	static void dialogCallback(void* userdata, const char* const* fileList, int filter);
 
 public:
+	
+	//Lo usamos para que el dialogo sepa que hacer cuando se cierra
+	void setOnClose(CloseCallback cb);
+
 	/**
 	 * Crea un cuadro de diálogo con una ruta base en la que empezar.
 	 */

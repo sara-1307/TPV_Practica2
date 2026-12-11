@@ -2,13 +2,10 @@ Sara Quílez Martínez
 Alejandro Jiménez Rojo
 
 Grupo 02
-Cosas extra que hemos hecho
-SI no hay mariposas, pierdes.
+No hemos hecho nada
 
 Conflictos:
-Sabemos que los getter deben ser constantes, lo planeamos cambiar;
-Vamos a organizar el proyecto para colocar los métodos en orden y categorías.
-Transformaremos los números mágicos correspondientes en constantes
-
-Hemos usado dynamic_Cast para llamara a un método exclusivo de Arrow
-(como globo recibimos el objeto que nos ha golpeado y debemos comprobar si es uno de tipo flecha.)
+- Sabemos que tenemos variables que no se usa
+- No sabemos si la solución para hacer que el juego se detenga cuando se guarde o cargue es valida ya que hemos creado un nuevo estado
+- Infobar  tiene un puntero fuera, hemos mantenido el polimorfismo en su mayor parte pero en ciertas cosas como al cargar el siguiente nivel necesitábamos tenerlo fuera
+- Aveces las mariposas se rallan y s e mueven de forma rara, no sabemos como impedirlo y es un problema que aparece y desaparece

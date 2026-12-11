@@ -5,7 +5,7 @@
 #include "MobileObject.h"
 #include <fstream>
 #include "game.h"
-#include "reward.h"
+#include "Reward.h"
 class Balloon : public MobileObject
 {
 private:

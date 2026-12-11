@@ -57,6 +57,9 @@ private:
 	int Red = 0;
 	int Green = 0;
 	int Blue = 0;
+
+	bool dialogoabierto;
+
 	void CreateBalloon(); // Crea los globos
 
 public: 
@@ -68,7 +71,7 @@ public:
 	static constexpr int WINDOW_HEIGHT = 600; // altura
 
 
-
+	void acabarDialogo();
 	PlayState(Game* game);
 	~PlayState();
 	bool checkCollision(const Rectangle& rect);
@@ -101,5 +104,7 @@ public:
 
 	void GenerarMariposas();
 	bool QuedanFlechas();
+	int getArrows() const;
+	int getPuntuacion() const;
 };
 

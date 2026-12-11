@@ -34,6 +34,11 @@ FileDialog::openFile(Callback cb)
 	                       false);
 }
 
+void FileDialog::setOnClose(CloseCallback cb)
+{
+	onClose = cb;
+}
+
 void
 FileDialog::saveFile(Callback cb)
 {
@@ -62,6 +67,10 @@ FileDialog::dialogCallback(void* userdata, const char* const* fileList, int filt
 		self->lastPath = *fileList;
 		self->ready = true;
 	}
+	else
+	{
+		self->ready = true; 
+	}
 }
 
 void
@@ -70,18 +79,29 @@ FileDialog::render() const
 	// No pinta nada
 }
 
-bool
-FileDialog::update(float delta)
+
+bool FileDialog::update(float delta)
 {
-	// Ejecuta el callback si procede
-	if (ready) {
+	if (ready)
+	{
 		ready = false;
-		callback(lastPath);
-		callback = nullptr;
+
+		if (callback != nullptr && !lastPath.empty())
+		{
+			callback(lastPath);
+		}
+
+		if (onClose != nullptr)
+		{
+			onClose();
+		}
+			
+
+		return false;
 	}
+
 	return true;
 }
-
 void FileDialog::EscribirDatos(std::ostream& archivo)const {
 
 }

@@ -3,6 +3,7 @@
 #include "EndState.h"
 #include"fileDialog.h"
 #include "Bow.h"
+#include "DialogState.h"
 constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
 
 constexpr const char* IMAGE_ROOT = "../assets/images/";
@@ -35,7 +36,7 @@ PlayState::PlayState(Game* game) : GameState(game)
 	infoBar = new InfoBar(game->getTexture(Game::DIGITS), game->getTexture(Game::ARROW), game->getTexture(Game::DANCE), arrows, to_string(goal), this);
 	this->gameObjectList.push_back(bow);
 	this->gameObjectList.push_back(infoBar);
-
+	dialogoabierto = false; 
 
 	GenerarMariposas();
 
@@ -71,16 +72,16 @@ void PlayState::CrearRecompensa(Rectangle position)
 {
 	
 	float probabilidad = std::uniform_real_distribution<float>(0.0f, 1.0f)(randomGenerator);
-	if (probabilidad > 0.5f) //Si no toca no toco
+	if (probabilidad > 0.3f) //Si no toca no toca
 	{
-		
+		return; 
 	}
 	int color = std::uniform_int_distribution<int>(0, 1)(randomGenerator); 
 	
 	Rectangle rec(Point2D<>(position.getTopLeftCorner().getX(), position.getTopLeftCorner().getY()), 50, 30);
 	Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
 	
-	switch(color){
+	switch(color){ // Ruben al fin estamos usando los swutch es un mialoro
 	
 	case 1:
 	{
@@ -99,7 +100,10 @@ void PlayState::CrearRecompensa(Rectangle position)
 		
 	
 }
-
+void PlayState::acabarDialogo()
+{
+	dialogoabierto = false; 
+}
 void PlayState::SKIP_LEVEL()
 {
 	puntuacion = goal;
@@ -108,7 +112,13 @@ bool PlayState::update(float delta)
 {
 	//Preguntar como seguir heredando el gamestate
      //GameState::update(delta); 
-	 	infoBar->update(arrows, this->getGame()->getTexture(Game::ARROW), delta, puntuacion);
+	FrameTime = SDL_GetTicks() - StartTime;
+	if (FrameTime < FRAME_PERIOD)
+	{
+		SDL_Delay(FRAME_PERIOD - FrameTime);
+	}
+	
+	 
 		auto it = gameObjectList.begin(); 
 		while (it != gameObjectList.end())
 		{
@@ -140,11 +150,7 @@ bool PlayState::update(float delta)
 	 
 	 	
 	 
-	 	FrameTime = SDL_GetTicks() - StartTime;
-	 	if (FrameTime < FRAME_PERIOD)
-	 	{
-	 		SDL_Delay(FRAME_PERIOD - FrameTime);
-	 	}
+	 	
 	 	RevisarMeta();
 	 	if (NMariposa == 0)
 	 	{
@@ -165,18 +171,22 @@ void PlayState::handleEvent(const SDL_Event& event)
 				if (event.key.key == SDLK_S &&
 					(event.key.mod & SDL_KMOD_CTRL))
 				{
-					FileDialog* f = new FileDialog(this, "../assets/levels/");
-					gameObjectList.push_back(f);
-					f->saveFile([this](std::string archivo) {save(archivo); });
-					std::cout << f;
+					dialogoabierto = true; 
+				
+
+					FileDialog* file = new FileDialog(this, "../assets/levels/");
+					file->setOnClose([this](){acabarDialogo();}); // Esto me recuerda a pbli
+					gameObjectList.push_back(file);
+					file->saveFile([this](std::string archivo) {save(archivo); });
+					std::cout << file;
 					//delete f;
 				}
 				else if (event.key.key == SDLK_O &&
 					(event.key.mod & SDL_KMOD_CTRL))
 				{
-					FileDialog* f = new FileDialog(this, "../assets/levels/");
-					gameObjectList.push_back(f);
-					f->openFile([this](std::string archivo) {cargar(archivo); });
+					FileDialog* file = new FileDialog(this, "../assets/levels/");
+					gameObjectList.push_back(file);
+					file->openFile([this](std::string archivo) {cargar(archivo); });
 					//delete f;
 					
 				}
@@ -185,21 +195,24 @@ void PlayState::handleEvent(const SDL_Event& event)
 	
 			if (bow->handleEvent(event))
 			{
-				infoBar->updatelife();
 				arrows--;
 			}
 		//}
 }
 void PlayState::loadFromOutside()
 {
-	FileDialog* f = new FileDialog(this, "../assets/levels/");
+	/*FileDialog* f = new FileDialog(this, "../assets/levels/");
 	gameObjectList.push_back(f);
-	f->openFile([this](std::string archivo) {cargar(archivo); });
+	f->openFile([this](std::string archivo) {cargar(archivo); });*/
+	getGame()->pushState(new DialogState(getGame(), this, DialogState::Mode::Open,
+		[this](std::string a) { cargar(a); }));
 }
 void PlayState::saveFromOutside() {
-	FileDialog* f = new FileDialog(this, "../assets/levels/");
+	getGame()->pushState(new DialogState(getGame(), this, DialogState::Mode::Save,
+		[this](std::string a) { save(a); }));
+	/*FileDialog* f = new FileDialog(this, "../assets/levels/");
 	gameObjectList.push_back(f);
-	f->saveFile([this](std::string archivo) {save(archivo); });
+	f->saveFile([this](std::string archivo) {save(archivo); });*/
 }
 void PlayState::EscribirDatos(std::ostream& archivo)
 {
@@ -271,7 +284,7 @@ bool PlayState::loadLevel(string archivo)
 		else
 		{
 			archi.close();
-			throw FileFormatError(archivo, line);
+			
 		}
 		if (archi.fail())
 		{
@@ -363,70 +376,86 @@ void PlayState::cargar(std::string archiv) // Nota para mi Importante como esto 
 
 	int linea = 1;
 	string contenido;
-
-	while (getline(archivo, contenido)) // Super util te consigue tal cual la linea 
+	try
 	{
-		linea++;
-		istringstream datos(contenido);
+		while (getline(archivo, contenido)) // Super util te consigue tal cual la linea 
+		{
+			linea++;
+			istringstream datos(contenido);
 
-		string tipo;
-		datos >> tipo;
-		if (tipo == "Butterfly")
-		{
-			Butterfly* but = new Butterfly(this, datos, tex->getTexture(Game::BUTTERFLY), linea);
-			addSceneObject(but);
-		}
-		else if (tipo == "Balloon")
-		{
-			Balloon* bal = new Balloon(this, datos, tex->getTexture(Game::BALLOON), linea);
-			addSceneObject(bal);
-		}
-		else if (tipo == "Arrow")
-		{
-			Arrow* arrow = new Arrow(this, datos, tex->getTexture(Game::ARROW), linea);
-			addSceneObject(arrow);
-		}
-		else if (tipo == "Bow")
-		{
-			gameObjectList.remove(bow);
-			delete bow;
-			bow = new Bow(this, datos, tex->getTexture(Game::BOW), linea);
-			gameObjectList.push_back(bow);
-		}
-		else if (tipo == "EXTRA_ARROWS")
-		{
-			
-			Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
-			Reward* reward = new Reward( this, datos, rewardTexture, linea, [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
-			addSceneObject(reward);
-		}
-		else if (tipo == "LEVEL_UP")
-		{
-
-			Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
-			Reward* reward = new Reward(this, datos, rewardTexture, linea, [this]() { SKIP_LEVEL(); }, Reward::Type::LEVEL_UP);
-			addSceneObject(reward);
-		}
-		else
-		{
-			
-			for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
+			string tipo;
+			datos >> tipo;
+			if (tipo == "Butterfly")
 			{
-				delete* it;
-				it = gameObjectList.erase(it);
+				Butterfly* but = new Butterfly(this, datos, tex->getTexture(Game::BUTTERFLY), linea);
+				addSceneObject(but);
 			}
-			if (bow != nullptr)
+			else if (tipo == "Balloon")
 			{
+				Balloon* bal = new Balloon(this, datos, tex->getTexture(Game::BALLOON), linea);
+				addSceneObject(bal);
+			}
+			else if (tipo == "Arrow")
+			{
+				Arrow* arrow = new Arrow(this, datos, tex->getTexture(Game::ARROW), linea);
+				addSceneObject(arrow);
+			}
+			else if (tipo == "Bow")
+			{
+				gameObjectList.remove(bow);
 				delete bow;
+				bow = new Bow(this, datos, tex->getTexture(Game::BOW), linea);
+				gameObjectList.push_back(bow);
 			}
-			throw FileFormatError("saved.txt", linea);
+			else if (tipo == "EXTRA_ARROWS")
+			{
+
+				Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
+				Reward* reward = new Reward(this, datos, rewardTexture, linea, [this]() { EXTRA_ARROWS(); }, Reward::Type::EXTRA_ARROWS);
+				addSceneObject(reward);
+			}
+			else if (tipo == "LEVEL_UP")
+			{
+
+				Texture* rewardTexture = tex->getTexture(Game::REWARDS); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
+				Reward* reward = new Reward(this, datos, rewardTexture, linea, [this]() { SKIP_LEVEL(); }, Reward::Type::LEVEL_UP);
+				addSceneObject(reward);
+			}
+			else
+			{
+
+				for (auto it = gameObjectList.begin(); it != gameObjectList.end(); it++)
+				{
+					delete* it;
+					it = gameObjectList.erase(it);
+				}
+				if (bow != nullptr)
+				{
+					delete bow;
+				}
+				throw FileFormatError(archiv, linea);
+			}
 		}
 	}
+	
+	catch(const FileFormatError&)
+	{
+		throw FileFormatError(archiv, linea);
+	}
+}
+
+int PlayState::getArrows() const
+{ 
+	return arrows;
+}
+int PlayState::getPuntuacion() const 
+{ 
+	return puntuacion;
 }
 void PlayState::EXTRA_ARROWS()
 { 
 	arrows += 1;
-	infoBar->updatelife();
+	
 }
 int PlayState::nuevadir()
 {

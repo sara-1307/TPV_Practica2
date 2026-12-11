@@ -2,20 +2,19 @@
 #include "Puntuacion.h"
 #include "PlayState.h"
 
-InfoBar::InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int flechas, string objetivo, PlayState* game) : GameObject(game)
+InfoBar::InfoBar(Texture* texpunt, Texture* texvidas, Texture* texdance, int flechas, string objetivo, PlayState* game) : SceneObject(texpunt, Rectangle(Point2D<>(0, 0), PlayState::WINDOW_WIDTH, 60), game)
+, texVidas(texvidas), texPuntos(texpunt)
 {
-	
-	for (int i = 0; i < flechas;i++)
+	for (int i = 0; i < flechas; i++)
 	{
 		Rectangle pos(Point2D<>(20 + i * 35, 20), 30, 30);
-		Lifes.emplace_back(texvidas, pos, static_cast<PlayState*>(state));
+		Lifes.push_back(Vidas(texvidas, pos, game));
 	}
 	for (int i = 0; i < objetivo.size(); i++)
 	{
 		Rectangle pos(Point2D<>(650 + i * 30, 20), 25, 35);
-
-		Point.emplace_back(texpunt, pos, static_cast<PlayState*>(state));
-		Point.back().Change(0); //le meto 0 al principio
+		Point.push_back(Puntuacion(texpunt, pos, game));
+		Point.back().Change(0);
 	}
 }
 
@@ -24,26 +23,23 @@ void InfoBar::EscribirDatos(std::ostream& archivo) const
 {
 
 }
+
 bool InfoBar::update(float delta)
 {
-	
-	return true;
-}
-void InfoBar::update(int arrows, Texture* texvidas, float delta, int point)
-{
-	updatepoint(point);
-	while (Lifes.size() < arrows)
+	// el polimorfismo tiene su encanto la verdad
+	updatepoint(getState()->getPuntuacion());
+
+	int arrows = getState()->getArrows();
+	while ((int)Lifes.size() < arrows)
 	{
 		int i = Lifes.size();
 		Rectangle pos(Point2D<>(20 + i * 35, 20), 30, 30);
-		Lifes.emplace_back(texvidas, pos, static_cast<PlayState*>(state));
+		Lifes.push_back(Vidas(texVidas, pos, getState()));
 	}
-
-	while (Lifes.size() > arrows)
-	{
+	while ((int)Lifes.size() > arrows)
 		Lifes.pop_back();
-	}
-	
+
+	return true;
 }
 void InfoBar::render() const
 {

@@ -1,9 +1,15 @@
 #include "Reward.h"
 #include "game.h"
 
-Reward::Reward(Texture* tex, Rectangle rec, PlayState* game, int color, Point2D<> speed, PowerUp powerup, Type type) : MobileObject(speed,tex,rec,game), FrameAnimation(0), TimeAnimation(0.0f), TimeFrame(10.0f), powerup(powerup),type(type),color(color)
+Reward::Reward(Texture* tex, Rectangle rec, PlayState* game, int color, Point2D<> speed, PowerUp powerup, Type type)
+	: MobileObject(speed, tex, rec, game),   //Me parece ilegal que me haya llorado por esto
+	color(color),
+	FrameAnimation(0),
+	TimeAnimation(0.0f),
+	TimeFrame(10.0f),
+	type(type),
+	powerup(powerup)
 {
- 
 }
 
 bool Reward::hit(const Rectangle& obj)  
