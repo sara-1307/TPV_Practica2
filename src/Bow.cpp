@@ -51,7 +51,7 @@ Arrow* Bow::CrearFlecha()
 
 	Rectangle rec(getposmed(), 100, 20);
 	Texture* arrowTexture = getState()->getGame()->getTexture(Game::ARROW); /// Un puntero que pide otro puntero apra un metodo parece un chiste malo
-	return  new Arrow(static_cast<PlayState*>(state), arrowTexture, rec, Point2D<>(SpeedArrow, 0));
+	return  new Arrow(getState(), arrowTexture, rec, Point2D<>(SpeedArrow, 0));
 
 
 }

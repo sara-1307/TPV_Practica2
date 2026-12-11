@@ -79,7 +79,7 @@ void InfoBar::PuntosProsimoNivel(string objetive, Texture* texpunt)
 		int i = Point.size();
 		Rectangle pos(Point2D<>(650 + i * 30, 20), 25, 35);
 
-		Point.emplace_back(texpunt, pos, static_cast<PlayState*>(state));
+		Point.emplace_back(texpunt, pos, getState());
 		Point.back().Change(0);
 	}
 
