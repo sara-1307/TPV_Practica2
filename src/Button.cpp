@@ -7,13 +7,13 @@ void Button::connect(Callback calback)
 void Button::ResaltarBoton() {
 	if (!this->marcado)
 	{
-		this->position = this->position.scaled(1.2,1.2);
+		this->position = original.scaled(1.2,1.2);
 		this->marcado = true;
 	}
 }
 void Button::DesmarcarBoton() {
 	if (this->marcado) {
-		this->position = this->position.scaled(0.85, 0.85);
+		this->position = original; 
 		this->marcado = false;
 	}
 }
@@ -43,7 +43,7 @@ void Button::handleEvent(const SDL_Event& event)
 }
 
 
-Button::Button(Texture* texture, Rectangle position, GameState* state) : Label( texture, position,  state) , EventHandler()
+Button::Button(Texture* texture, Rectangle position, GameState* state) : Label(texture, position, state), EventHandler(), original(position)
 {
 	this->marcado = false;
 }

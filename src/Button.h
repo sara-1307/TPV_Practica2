@@ -19,6 +19,7 @@ public:
 private:
 	std::vector<Callback> callbacks;
 	bool marcado;
+	Rectangle original; 
 	
 };
 
