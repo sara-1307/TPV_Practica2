@@ -6,6 +6,5 @@ No hemos hecho nada
 
 Conflictos:
 - Sabemos que tenemos variables que no se usa
-- No sabemos si la solución para hacer que el juego se detenga cuando se guarde o cargue es valida ya que hemos creado un nuevo estado
-- Infobar  tiene un puntero fuera, hemos mantenido el polimorfismo en su mayor parte pero en ciertas cosas como al cargar el siguiente nivel necesitábamos tenerlo fuera
-- Aveces las mariposas se rallan y s e mueven de forma rara, no sabemos como impedirlo y es un problema que aparece y desaparece
+- No sabemos si la solución para hacer que el juego se detenga cuando se guarde o cargue es valida ya que hemos creado un nuevo estado el cual es idéntico al pausestate pero que se encarga de gestionar el estado de dialogo
+- Infobar  y bow tienen un puntero fuera de la lista ,infobar no se usa para romper el polimorfismo solo cuando hay que crear un nuevo infobar hacer infobar =... y luego lo metemos en la lista correspondiente, el de bow solo de usa una vez y es para detectar si es un arco para cerrar el juego

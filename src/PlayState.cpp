@@ -4,6 +4,9 @@
 #include"fileDialog.h"
 #include "Bow.h"
 #include "DialogState.h"
+
+//Hii comentario para ignorar es para cuando descargemos la entrega combinada asegurarnos de haber entregado esta version 
+//Version 2
 constexpr const char* const WINDOW_TITLE = "Bow & Arrow 1.0";
 
 constexpr const char* IMAGE_ROOT = "../assets/images/";
@@ -35,6 +38,7 @@ PlayState::PlayState(Game* game) : GameState(game)
 	cont = deltatime = puntuacion = TimeBalloons = 0; // Se que deltatime no lo uso es porque quiero preguntarle algo a Rubén y lo dejo para cuando lo pregunte
 	infoBar = new InfoBar(game->getTexture(Game::DIGITS), game->getTexture(Game::ARROW), game->getTexture(Game::DANCE), arrows, to_string(goal), this);
 	this->gameObjectList.push_back(bow);
+	this->addEventListener(bow);
 	this->gameObjectList.push_back(infoBar);
 	dialogoabierto = false; 
 
@@ -54,10 +58,7 @@ void PlayState::CreateBalloon()
 }
 
 
-PlayState::~PlayState()
-{
-	//NO LLAMAR DE NUEVO AL DESTRUCOR DE GAMESTATE, YA LO HACE SOLITO
-}
+
 void PlayState::render() const
 {
 	GameState::render();
@@ -110,38 +111,13 @@ void PlayState::SKIP_LEVEL()
 }
 bool PlayState::update(float delta)
 {
-	//Preguntar como seguir heredando el gamestate
-     //GameState::update(delta); 
-	FrameTime = SDL_GetTicks() - StartTime;
-	if (FrameTime < FRAME_PERIOD)
-	{
-		SDL_Delay(FRAME_PERIOD - FrameTime);
-	}
 	
-	 
-		auto it = gameObjectList.begin(); 
-		while (it != gameObjectList.end())
-		{
-			
-			if (!(*it)->update(FRAME_PERIOD))
-			{
-				if (*it == bow)
-				{
-					getGame()->Exit();
-					return false;
-				}
-				else
-				{
-					obliterateObject(it);
-				}
-			}
-			else
-			{
-				it++;
-			}
-		}
+	
+	
+	 ///TODO revisar como borrar de la lista redundante
+	GameState::update(Game::FRAME_PERIOD);
 	 	
-	 	TimeBalloons += FRAME_PERIOD;
+	 	TimeBalloons += Game::FRAME_PERIOD;
 	 	if (TimeBalloons >= baldelay)
 	 	{
 	 		CreateBalloon();
@@ -166,37 +142,24 @@ void PlayState::handleEvent(const SDL_Event& event)
 		getGame()->pushState(new PauseState(this->getGame(),this)); //NO puedo mas
 		return;
 	}
-			else if (event.type == SDL_EVENT_KEY_DOWN)
-			{
-				if (event.key.key == SDLK_S &&
-					(event.key.mod & SDL_KMOD_CTRL))
-				{
-					dialogoabierto = true; 
-				
+	else if (event.type == SDL_EVENT_KEY_DOWN)
+	{
+		if (event.key.key == SDLK_S &&
+			(event.key.mod & SDL_KMOD_CTRL))
+		{
+			saveFromOutside();
+			return;
+		}
 
-					FileDialog* file = new FileDialog(this, "../assets/levels/");
-					file->setOnClose([this](){acabarDialogo();}); // Esto me recuerda a pbli
-					gameObjectList.push_back(file);
-					file->saveFile([this](std::string archivo) {save(archivo); });
-					std::cout << file;
-					//delete f;
-				}
-				else if (event.key.key == SDLK_O &&
-					(event.key.mod & SDL_KMOD_CTRL))
-				{
-					FileDialog* file = new FileDialog(this, "../assets/levels/");
-					gameObjectList.push_back(file);
-					file->openFile([this](std::string archivo) {cargar(archivo); });
-					//delete f;
-					
-				}
-			}
+		if (event.key.key == SDLK_O &&
+			(event.key.mod & SDL_KMOD_CTRL))
+		{
+			loadFromOutside();
+			return;
+		}
+	}
+	GameState::handleEvent(event);
 	
-	
-			if (bow->handleEvent(event))
-			{
-				arrows--;
-			}
 		//}
 }
 void PlayState::loadFromOutside()
@@ -224,6 +187,7 @@ void PlayState::Quitarpuntuación(int point)
 	{
 		puntuacion -= point;
 	}
+	//TODO, QUE LAS MARIPOSAS SE MATEN A ELLAS MISMAS
 	NMariposa--;
 
 }
@@ -236,7 +200,7 @@ void PlayState::DarPuntuacion(int mul)
 	}
 	puntuacion += ballpoints * mul + extra;
 	this->totalPoints += ballpoints * mul + extra;
-	std::cout << puntuacion; 
+	
 
 }
 bool PlayState::loadLevel(string archivo)
@@ -300,24 +264,30 @@ bool PlayState::loadLevel(string archivo)
 bool PlayState::checkCollision(const Rectangle& rect)
 {
 
+	//TODO DESMARCAR CUANDO ESTE ARREGLADO
+	//auto it = sceneobject.begin();
 
-	auto it = sceneobject.begin();
+	//while (it != sceneobject.end() && !((*it)->hit(rect))) //Recorro hasta encontrar un globo con el que choque 
+	//{
+	//	it++;
+	//}
+	//if (it != sceneobject.end())
+	//{
 
-	while (it != sceneobject.end() && !((*it)->hit(rect))) //Recorro hasta encontrar un globo con el que choque 
-	{
-		it++;
-	}
-	if (it != sceneobject.end())
-	{
-
-		return true;
-	}
+	//	return true;
+	//}
 	return false;
 }
 
 bool PlayState::QuedanFlechas()
 {
-	return arrows != 0; 
+	if (arrows == 0) {
+		this->getGame()->popState();
+		this->getGame()->pushState(new EndState(this->getGame(), this->totalPoints, this->level));
+	}
+	return arrows != 0;
+	
+	
 }
 void PlayState::save(std::string archiv)
 {
@@ -362,10 +332,16 @@ void PlayState::cargar(std::string archiv) // Nota para mi Importante como esto 
 		throw;
 	}
 	archivo.ignore(numeric_limits<streamsize>::max(), '\n'); // Por los saltos de lineas que se quedaba sin saltar y me estaba dando demasiados problemas 
-	for (SceneObject* s : sceneobject)
+	auto it = sceneobject.begin();
+
+	while (it != sceneobject.end())
 	{
-		gameObjectList.remove(s);   
-		delete s;                 
+		SceneObject* s = *it;
+
+		gameObjectList.remove(s);
+		delete s;
+
+		it = sceneobject.erase(it);
 	}
 
 	sceneobject.clear();         
@@ -403,10 +379,15 @@ void PlayState::cargar(std::string archiv) // Nota para mi Importante como esto 
 			}
 			else if (tipo == "Bow")
 			{
+				removeEventListener(bow);
+
 				gameObjectList.remove(bow);
 				delete bow;
+
 				bow = new Bow(this, datos, tex->getTexture(Game::BOW), linea);
+
 				gameObjectList.push_back(bow);
+				addEventListener(bow);
 			}
 			else if (tipo == "EXTRA_ARROWS")
 			{
@@ -447,7 +428,7 @@ int PlayState::getPuntuacion() const
 }
 void PlayState::EXTRA_ARROWS()
 { 
-	arrows += 1;
+	arrows += 3;
 	
 }
 int PlayState::nuevadir()
@@ -461,26 +442,32 @@ void PlayState::addSceneObject(SceneObject* obj)
 	sceneobject.push_back(obj);
 	obj->setListIterator(std::prev(sceneobject.end()));   //El ultimo siempre va a ser el que acabo de meter
 }
-
 void PlayState::removeObject(std::list<SceneObject*>::iterator it)
 {
 	sceneobject.erase(it);
 }
 
-void PlayState::obliterateObject(list<GameObject*>::iterator& i)
-{
-	GameObject* obj = *i;
-	i = gameObjectList.erase(i);
-	obj->removeFromScene();   // lo saca de sceneobject sin recorrer la lista
-	delete obj;               // siempre después de quitarlo
-}
+//void PlayState::obliterateObject(list<GameObject*>::iterator& i)
+//{
+//	GameObject* obj = *i;
+//
+//
+//	if (obj == bow) // Perdon no se me ocurria otra manera
+//	{
+//		removeEventListener(bow);
+//	}
+//
+//	i = gameObjectList.erase(i);
+//	obj->removeFromScene();   // lo saca de sceneobject sin recorrer la lista
+//	delete obj;               // siempre después de quitarlo
+//}
 //void PlayState::addSceneObject(SceneObject* obj) { version antigua
 //	GameState::addObject(obj);
 //	sceneobject.push_back(obj);
 //}
 void PlayState::GenerarMariposas()
 {
-	
+
 	for (int i = 0; i < NMariposa; i++)
 	{
 		int posx = std::uniform_int_distribution<int>(100, 500)(randomGenerator);
@@ -540,15 +527,16 @@ void PlayState::RevisarMeta()
 			}
 			gameObjectList.clear();  
 			sceneobject.clear();     
-
+			removeEventListener(bow);
 			puntuacion = 0;
 			TimeBalloons = 0;
 			Rectangle rectArco(Point2D<>(100, 100), 100, 100);
 			bow = new Bow(rectArco, this->getGame()->getTexture(Game::BOW), Point2D<>(0, 1), arrows, true, Point2D<>(0, 0), this);
 			infoBar = new InfoBar(this->getGame()->getTexture(Game::DIGITS), this->getGame()->getTexture(Game::ARROW), this->getGame()->getTexture(Game::DANCE), arrows, to_string(goal), this);
 			this->gameObjectList.push_back(bow);
+			this->addEventListener(bow);
 			this->gameObjectList.push_back(infoBar);
-			infoBar->PuntosProsimoNivel(to_string(goal), this->getGame()->getTexture(Game::DIGITS));
+			//infoBar->PuntosProsimoNivel(to_string(goal), this->getGame()->getTexture(Game::DIGITS));
 			
 			
 				

@@ -30,17 +30,16 @@ void Butterfly::render() const {
 	texture->renderFrame(position.to_sdl(), 0, FrameAnimation);
 }
 
-Butterfly::Butterfly(PlayState* game, std::istream& archivo,
-	Texture* tex, int linea)
-	: MobileObject(game, archivo, tex, linea)
+Butterfly::Butterfly(PlayState* game, std::istream& archivo,	Texture* tex, int linea): MobileObject(game, archivo, tex, linea)
 {
 	TimeAnimation = 0.0f;
 	TimeFrame = 10.0f;
 
-	float x, y, f;
+
+	float x, y, f, limitdir;
 	int fa;
 
-	if (!(archivo >> x >> y >> f >> fa))
+	if (!(archivo >> x >> y >> fa>> f>>limitdir))
 	{
 		throw FileFormatError("saved.txt", linea);
 	}
@@ -54,6 +53,7 @@ Butterfly::Butterfly(PlayState* game, std::istream& archivo,
 	Dirección.SetY(y);
 	mismadir = f;
 	FrameAnimation = fa;
+	this->limitdir = limitdir; 
 }
 void Butterfly::EscribirDatos(std::ostream& archivo) const
 {
@@ -61,7 +61,8 @@ void Butterfly::EscribirDatos(std::ostream& archivo) const
 	archivo << "Butterfly ";
 	MobileObject::EscribirDatos(archivo);
 
-	archivo << " " << Dirección.getX() << " " << Dirección.getY() << "  " << mismadir << " " << FrameAnimation << " " << "\n";
+	archivo << " " << Dirección.getX() << " " << Dirección.getY() <<  " " << FrameAnimation << " " << mismadir << " "
+		<< limitdir << " " << "\n";
 
 }
 bool Butterfly::update(float delta)

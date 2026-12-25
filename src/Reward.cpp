@@ -36,7 +36,7 @@ bool Reward::update(float delta)
 	{
 		return false; 
 	}
-	constexpr int LimitTime = 8;
+	constexpr int LimitTime = 7;
 		if (TimeAnimation >= TimeFrame)
 		{
 			TimeAnimation = 0;

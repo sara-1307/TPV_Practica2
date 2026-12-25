@@ -54,5 +54,9 @@ GameState::~GameState(){
 		 (*it)->handleEvent(event);
 	 }
  }
+ void GameState::removeEventListener(EventHandler* obj)
+ {
+	 eventHandlerList.remove(obj);
+ }
 
 

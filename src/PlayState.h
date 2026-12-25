@@ -34,7 +34,6 @@ protected:
 private:
 
 	int totalPoints = 0;
-	
 	float StartTime = 0;
 	float FrameTime = 0;
 	bool ganaste = false; // Controla si ganaste o perdiste
@@ -63,17 +62,13 @@ private:
 	void CreateBalloon(); // Crea los globos
 
 public: 
-	static constexpr int FRAME_RATE = 30;
-	// Periodo entre actualizaciones en milisegundos
-	static constexpr int FRAME_PERIOD = 1000 / FRAME_RATE;
-	// Tamaño real de la ventana
+	
 	static constexpr int WINDOW_WIDTH = 800; // ancho
 	static constexpr int WINDOW_HEIGHT = 600; // altura
 
 
 	void acabarDialogo();
 	PlayState(Game* game);
-	~PlayState();
 	bool checkCollision(const Rectangle& rect);
 
 	void render() const override;
@@ -82,7 +77,7 @@ public:
 	//void handleEvents();
     void handleEvent(const SDL_Event&) override; 
 	void addSceneObject(SceneObject* obj);
-	void obliterateObject(list<GameObject*>::iterator &i);
+	//void obliterateObject(list<GameObject*>::iterator &i);
 
 	void EscribirDatos(std::ostream& archivo); 
 	void Quitarpuntuación(int point);

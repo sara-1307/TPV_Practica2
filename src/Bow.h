@@ -7,11 +7,12 @@
 #include "Arrow.h"
 #include "SceneObject.h"
 #include <fstream>
+#include "EventHandler.h"
 
 
 class Game;
 
-class Bow : public SceneObject
+class Bow : public SceneObject, public EventHandler
 {
 private:
 	Point2D<> Address; // Direcion a la que me muevo
@@ -23,7 +24,7 @@ private:
 	float SpeedArrow;
 
 public:
-	bool handleEvent(const SDL_Event& event);
+	void handleEvent(const SDL_Event& event) override;
 
 	Bow(Rectangle pos, Texture* tex, Point2D<> speed, int NFlechas, bool armado, Point2D<> Address, PlayState* game);
 

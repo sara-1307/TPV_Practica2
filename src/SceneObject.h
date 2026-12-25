@@ -24,7 +24,7 @@ public:
 	void EscribirDatos(std::ostream& archivo) const override;
 
 	void setListIterator(std::list<SceneObject*>::iterator it);
-	void removeFromScene() override;
+	void removeFromScene();
 
 
 	SceneObject(PlayState* game, std::istream& archivo, Texture* tex, int linea);

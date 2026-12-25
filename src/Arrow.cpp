@@ -50,7 +50,7 @@ bool Arrow::update(float delta)
 }
 
 Arrow::~Arrow() {
-	getState()->DarPuntuacion(asesinados);
+	//getState()->DarPuntuacion(asesinados);
 }
 Arrow::Arrow(PlayState* game, Texture* tex, Rectangle pos, Point2D<> velocidad) : MobileObject(velocidad, tex, pos, game)
 {

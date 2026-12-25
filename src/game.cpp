@@ -79,7 +79,7 @@ Game::Game()
 			textures[i] = new Texture(renderer, (imgRoot + name).c_str(), nrows, ncols);
 		}
 	}
-	catch (const GameError& error) {
+	catch (const SDLError& error) {
 		std::cout << error.what() << endl;
 		for (int i = 0; i < textures.size();i++)
 		{

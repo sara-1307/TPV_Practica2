@@ -13,7 +13,7 @@ void Bow::EscribirDatos(std::ostream& archivo) const
 	archivo << "Bow ";
 	SceneObject::EscribirDatos(archivo);
 
-	archivo << Address.getX() << " " << Address.getY() << " " << Speed.getX() << " " << Speed.getY() << " " << NArrow << " " << armed << "\n";
+	archivo << Address.getX() << " " << Address.getY() << " " << Speed.getX() << " " << Speed.getY() << " "<< armed << "\n";
 }
 Bow::Bow(PlayState* game, std::istream& archivo, Texture* tex, int linea)
 	: SceneObject(game, archivo, tex, linea)
@@ -55,7 +55,7 @@ Arrow* Bow::CrearFlecha()
 
 
 }
-bool Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y dispara el es el que recibe y gestiona el input del jugador
+void Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y dispara el es el que recibe y gestiona el input del jugador
 {
 	float mouseX, mouseY;
 	SDL_MouseButtonFlags flags = SDL_GetMouseState(&mouseX, &mouseY);
@@ -82,11 +82,11 @@ bool Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 		{
 			if (armed && getState()->QuedanFlechas())
 			{
-				
 				armed = false;
 				this->getState()->addSceneObject(CrearFlecha());
+				getState()->QuitarFlechas();
 				
-				return true;
+				
 			}
 		}
 
@@ -95,7 +95,7 @@ bool Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 	{
 		Address.SetY(0);
 	}
-	return false;
+	
 }
 Bow::Bow(Rectangle pos, Texture* tex, Point2D<> speed, int NFlechas, bool armado, Point2D<> Address, PlayState* game) :SceneObject(tex, pos, game)
 {
@@ -125,7 +125,12 @@ bool Bow::update(float delta)
 	{
 		position = aux;
 	}
-	return getState()->QuedanFlechas();
+	if (!getState()->QuedanFlechas())
+	{
+		return false;
+	}
+
+	return true;
 
 }
 

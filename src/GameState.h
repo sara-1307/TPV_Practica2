@@ -25,7 +25,7 @@ public:
 	virtual void addEventListener(EventHandler* obj);
 	virtual void addObject(GameObject* obj);
 	Game* getGame() const;
-
+	virtual void removeEventListener(EventHandler* obj);
 
 
 };
