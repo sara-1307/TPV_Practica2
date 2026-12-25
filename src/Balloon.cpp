@@ -65,12 +65,14 @@ bool Balloon::update(float delta)
 			if (FrameAnimation <= LimitTime)
 			{
 				FrameAnimation++;
+				
 				return true;
 			}
 			else
 			{
 				
 				getState()->CrearRecompensa(position); 
+				this->removeFromScene();
 				return false;
 			
 			}
@@ -79,12 +81,22 @@ bool Balloon::update(float delta)
 		{
 			TimeAnimation += delta;
 		}
+		//this->removeFromScene();
 		return true;
 
 	}
 	position.move(Speed * delta); // Para que el tiempo no dependa de la maquina
 
-	return (position.getTopLeftCorner().getY() > -position.getHeight()); // preguntar
+	//TODO REISAR ESTO y poner const
+	if (position.getTopLeftCorner().getY() < -100) {
+		
+		this->removeFromScene();
+	}
+	else
+	{
+		return true;
+	}
+	//return (position.getTopLeftCorner().getY() > -position.getHeight()); // preguntar
 
 
 }

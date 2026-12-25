@@ -22,19 +22,23 @@ GameState::~GameState(){
  bool GameState::update(float delta)
  {
 	 auto it = gameObjectList.begin();
+	 bool erase = false;
 	 while (it != gameObjectList.end())
 	 {
 		 if (!(*it)->update(delta))
 		 {
+			 
 			 delete* it;
 			 it = gameObjectList.erase(it);
+			 erase = true;
+			
 		 }
 		 else
 		 {
 			 it++;
 		 }
 	 }
-	 return true; 
+	 return erase; 
  }
  void GameState::render()  const
  {

@@ -103,6 +103,7 @@ bool Butterfly::update(float delta)
 			getState()->Quitarpuntuación(10);
 			return false;
 		}
+		this->removeFromScene();
 		return true;
 	}
 	

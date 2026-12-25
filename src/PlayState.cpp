@@ -116,6 +116,7 @@ bool PlayState::update(float delta)
 	
 	 ///TODO revisar como borrar de la lista redundante
 	GameState::update(Game::FRAME_PERIOD);
+	
 	 	
 	 	TimeBalloons += Game::FRAME_PERIOD;
 	 	if (TimeBalloons >= baldelay)
@@ -123,14 +124,12 @@ bool PlayState::update(float delta)
 	 		CreateBalloon();
 	 		TimeBalloons = 0;
 	 	}
-	 
-	 	
-	 
 	 	
 	 	RevisarMeta();
 	 	if (NMariposa == 0)
 	 	{
-			this->getGame()->Exit();
+			this->getGame()->popState();
+			this->getGame()->pushState(new EndState(this->getGame(), this->totalPoints, this->level));
 	 	}
 
 	 return true; 
@@ -265,17 +264,17 @@ bool PlayState::checkCollision(const Rectangle& rect)
 {
 
 	//TODO DESMARCAR CUANDO ESTE ARREGLADO
-	//auto it = sceneobject.begin();
+	auto it = sceneobject.begin();
+	
+	while (it != sceneobject.end() && !((*it)->hit(rect))) //Recorro hasta encontrar un globo con el que choque 
+	{
+		it++;
+	}
+	if (it != sceneobject.end())
+	{
 
-	//while (it != sceneobject.end() && !((*it)->hit(rect))) //Recorro hasta encontrar un globo con el que choque 
-	//{
-	//	it++;
-	//}
-	//if (it != sceneobject.end())
-	//{
-
-	//	return true;
-	//}
+		return true;
+	}
 	return false;
 }
 
@@ -444,6 +443,7 @@ void PlayState::addSceneObject(SceneObject* obj)
 }
 void PlayState::removeObject(std::list<SceneObject*>::iterator it)
 {
+	std::cout << "Anda";
 	sceneobject.erase(it);
 }
 

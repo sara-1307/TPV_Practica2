@@ -127,6 +127,7 @@ bool Bow::update(float delta)
 	}
 	if (!getState()->QuedanFlechas())
 	{
+		this->removeFromScene();
 		return false;
 	}
 

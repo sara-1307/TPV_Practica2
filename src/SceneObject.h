@@ -22,6 +22,7 @@ public:
 	void explotados();
 	SceneObject(Texture* tex, Rectangle rec, PlayState* game);
 	void EscribirDatos(std::ostream& archivo) const override;
+	
 
 	void setListIterator(std::list<SceneObject*>::iterator it);
 	void removeFromScene();

@@ -24,6 +24,7 @@ void SceneObject::removeFromScene()
 {
 	if (enLista)
 	{
+		std::cout << "adios";
 		getState()->removeObject(listIt);
 		enLista = false;
 	}

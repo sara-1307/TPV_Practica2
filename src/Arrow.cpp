@@ -40,6 +40,7 @@ bool Arrow::update(float delta)
 	if (position.getTopLeftCorner().getX() > limit)
 	{
 	 // Una vez la flecha ya ha salido significa que no puede dar a mas globos por lo que ya se pueden sumar los puntos conseguido con esa flecha
+		this->removeFromScene();
 		return false;
 	}
 	else

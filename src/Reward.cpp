@@ -34,9 +34,11 @@ bool Reward::update(float delta)
 {
 	if (death)
 	{
+		std::cout << "ADIOS REWARD WASFASFA";
+		this->removeFromScene();
 		return false; 
 	}
-	constexpr int LimitTime = 7;
+	constexpr int LimitTime = 6;
 		if (TimeAnimation >= TimeFrame)
 		{
 			TimeAnimation = 0;
@@ -56,7 +58,10 @@ bool Reward::update(float delta)
 		}
 
 		position.move(Speed * delta); 
-		return position.getTopLeftCorner().getY() < Game::WINDOW_HEIGHT;
+		/*if (!position.getTopLeftCorner().getY() < Game::WINDOW_HEIGHT) {
+			position.getTopLeftCorner().getY() > -position.getHeight();
+		}
+		return position.getTopLeftCorner().getY() < Game::WINDOW_HEIGHT;*/
 
 }
 std::string Reward::estadoATexto(Type e) const
