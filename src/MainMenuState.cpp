@@ -17,9 +17,14 @@ MainMenuState::MainMenuState(Game* game)
  
     LoadButton->connect([this]()
         {
-            PlayState* p = new PlayState(getGame());
-            getGame()->pushState(p);
-            p->loadFromOutside();
+            FileDialog* file = new FileDialog(this, "../assets/levels/");
+            addObject(file);
+            file->openFile([this](std::string ruta)
+                {
+                    PlayState* game = new PlayState(getGame());
+                    getGame()->pushState(game);
+                    game->cargar(ruta);
+                });
         });
     ExitButton->connect([this]()
         {

@@ -3,7 +3,7 @@
 #include "EndState.h"
 #include"fileDialog.h"
 #include "Bow.h"
-#include "DialogState.h"
+
 
 //Hii comentario para ignorar es para cuando descargemos la entrega combinada asegurarnos de haber entregado esta version 
 //Version 2
@@ -34,13 +34,13 @@ PlayState::PlayState(Game* game) : GameState(game)
 
 	Rectangle rectArco(Point2D<>(100, 100), 100, 100);
 	 
-	bow = new Bow(rectArco, game->getTexture(Game::BOW), Point2D<>(0, 1), arrows, true, Point2D<>(0, 0), this);
+	bow = new Bow(rectArco, game->getTexture(Game::BOW), Point2D<>(0, 1),  true, Point2D<>(0, 0), this);
 	cont = deltatime = puntuacion = TimeBalloons = 0; // Se que deltatime no lo uso es porque quiero preguntarle algo a Rubén y lo dejo para cuando lo pregunte
 	infoBar = new InfoBar(game->getTexture(Game::DIGITS), game->getTexture(Game::ARROW), game->getTexture(Game::DANCE), arrows, to_string(goal), this);
 	this->gameObjectList.push_back(bow);
 	this->addEventListener(bow);
 	this->gameObjectList.push_back(infoBar);
-	dialogoabierto = false; 
+	dialogo = nullptr; 
 
 	GenerarMariposas();
 
@@ -101,10 +101,7 @@ void PlayState::CrearRecompensa(Rectangle position)
 		
 	
 }
-void PlayState::acabarDialogo()
-{
-	dialogoabierto = false; 
-}
+
 void PlayState::SKIP_LEVEL()
 {
 	puntuacion = goal;
@@ -112,7 +109,16 @@ void PlayState::SKIP_LEVEL()
 bool PlayState::update(float delta)
 {
 	
-	
+	if (dialogo != nullptr)
+	{
+		if (!dialogo->update(delta))     // ya se ha cerrado
+		{
+			gameObjectList.remove(dialogo);
+			delete dialogo;
+			dialogo = nullptr;
+		}
+		return true;                     // no avanza
+	}
 	
 	 ///TODO revisar como borrar de la lista redundante
 	GameState::update(Game::FRAME_PERIOD);
@@ -135,7 +141,13 @@ bool PlayState::update(float delta)
 	 return true; 
 }
 void PlayState::handleEvent(const SDL_Event& event)
+
 {
+
+	if (dialogo != nullptr)
+	{
+		return; 
+	}
 	if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE)
 	{
 		getGame()->pushState(new PauseState(this->getGame(),this)); //NO puedo mas
@@ -163,18 +175,14 @@ void PlayState::handleEvent(const SDL_Event& event)
 }
 void PlayState::loadFromOutside()
 {
-	/*FileDialog* f = new FileDialog(this, "../assets/levels/");
-	gameObjectList.push_back(f);
-	f->openFile([this](std::string archivo) {cargar(archivo); });*/
-	getGame()->pushState(new DialogState(getGame(), this, DialogState::Mode::Open, // He creado un estado que es el de abrir la ventanita aunque podria heredar el pausestate  y simplemente	qe gestionas la ventana pero ya no puedo maaaasssss
-     [this](std::string a) { cargar(a); }));
+	dialogo = new FileDialog(this, "../assets/levels/");
+	addObject(dialogo);
+	dialogo->openFile([this](std::string ruta) { cargar(ruta); });
 }
 void PlayState::saveFromOutside() {
-	getGame()->pushState(new DialogState(getGame(), this, DialogState::Mode::Save,
-		[this](std::string a) { save(a); }));
-	/*FileDialog* f = new FileDialog(this, "../assets/levels/");
-	gameObjectList.push_back(f);
-	f->saveFile([this](std::string archivo) {save(archivo); });*/
+	dialogo = new FileDialog(this, "../assets/levels/");
+	addObject(dialogo);
+	dialogo->saveFile([this](std::string ruta) { save(ruta); });
 }
 void PlayState::EscribirDatos(std::ostream& archivo)
 {
@@ -509,7 +517,7 @@ void PlayState::GenerarMariposas()
 
 void PlayState::RevisarMeta()
 {
-	if (puntuacion >= goal)
+	if (puntuacion != 0 && puntuacion >= goal)
 	{
 		level++;
 		if (!(loadLevel((to_string(level) + ".txt"))))
@@ -531,7 +539,7 @@ void PlayState::RevisarMeta()
 			puntuacion = 0;
 			TimeBalloons = 0;
 			Rectangle rectArco(Point2D<>(100, 100), 100, 100);
-			bow = new Bow(rectArco, this->getGame()->getTexture(Game::BOW), Point2D<>(0, 1), arrows, true, Point2D<>(0, 0), this);
+			bow = new Bow(rectArco, this->getGame()->getTexture(Game::BOW), Point2D<>(0, 1),  true, Point2D<>(0, 0), this);
 			infoBar = new InfoBar(this->getGame()->getTexture(Game::DIGITS), this->getGame()->getTexture(Game::ARROW), this->getGame()->getTexture(Game::DANCE), arrows, to_string(goal), this);
 			this->gameObjectList.push_back(bow);
 			this->addEventListener(bow);

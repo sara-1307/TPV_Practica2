@@ -11,5 +11,6 @@ public:
 	PauseState(Game* game,PlayState* thisGame);
 	void render() const override;
 	~PauseState();
+
 };
 

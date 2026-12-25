@@ -19,33 +19,26 @@ Bow::Bow(PlayState* game, std::istream& archivo, Texture* tex, int linea)
 	: SceneObject(game, archivo, tex, linea)
 {
 	float x, y, sx, sy;
-	int a, ar;
+	int ar;
 
-	if (!(archivo >> x >> y >> sx >> sy >> a >> ar) || a < 0 || (ar != 0 && ar != 1))
+	if (!(archivo >> x >> y >> sx >> sy >> ar) || (ar != 0 && ar != 1))
 	{
 		throw FileFormatError("saved.txt", linea);
 	}
 
 	Address.SetX(x);
 	Address.SetY(y);
-
 	Speed.SetX(sx);
 	Speed.SetY(sy);
-
-	NArrow = a;
 	armed = (ar != 0);
 	LoadTime = 0.0f;
-	SpeedArrow = 1.0f;
+	SpeedArrow = 0.3f;   
 }
 float Bow::GetArrowSpeed() const
 {
 	return SpeedArrow;
 }
-void Bow::setArrows(int arrows)
-{
-	std::cout << "ARROWS" << this->NArrow<<std::endl;
-	this->NArrow = arrows;
-}
+
 Arrow* Bow::CrearFlecha()
 {
 
@@ -72,7 +65,7 @@ void Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 		}
 		else if (event.key.key == SDLK_LEFT)
 		{
-			if (!armed && NArrow != 0)
+			if (!armed && getState()->getArrows() > 0)
 			{
 				armed = true;
 				LoadTime = 0;
@@ -80,13 +73,11 @@ void Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 		}
 		else if (event.key.key == SDLK_RIGHT)
 		{
-			if (armed && getState()->QuedanFlechas())
+			if (armed && getState()->getArrows() > 0)
 			{
 				armed = false;
-				this->getState()->addSceneObject(CrearFlecha());
+				getState()->addSceneObject(CrearFlecha());
 				getState()->QuitarFlechas();
-				
-				
 			}
 		}
 
@@ -97,11 +88,10 @@ void Bow::handleEvent(const SDL_Event& event)  //Como el arco el que se mueve y 
 	}
 	
 }
-Bow::Bow(Rectangle pos, Texture* tex, Point2D<> speed, int NFlechas, bool armado, Point2D<> Address, PlayState* game) :SceneObject(tex, pos, game)
+Bow::Bow(Rectangle pos, Texture* tex, Point2D<> speed,  bool armado, Point2D<> Address, PlayState* game) :SceneObject(tex, pos, game)
 {
 
 	this->Address = Address;
-	this->NArrow = NFlechas;
 	this->armed = armado;
 	this->Speed = speed;
 	LoadTime = 0.0f;

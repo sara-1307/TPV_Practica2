@@ -22,6 +22,7 @@
 #include "Butterfly.h"
 #include "PauseState.h"
 #include "FileNotFound.h"
+#include"fileDialog.h"
 
 class Bow;
 class PlayState;
@@ -32,6 +33,7 @@ protected:
 	list <SceneObject*> sceneobject; 
 
 private:
+	FileDialog* dialogo;
 
 	int totalPoints = 0;
 	float StartTime = 0;
@@ -57,7 +59,7 @@ private:
 	int Green = 0;
 	int Blue = 0;
 
-	bool dialogoabierto;
+	
 
 	void CreateBalloon(); // Crea los globos
 

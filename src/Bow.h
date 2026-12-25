@@ -17,7 +17,7 @@ class Bow : public SceneObject, public EventHandler
 private:
 	Point2D<> Address; // Direcion a la que me muevo
 	Point2D<> Speed; // Velocidad a la que me muevo
-	int NArrow;
+	
 	bool armed;
 
 	float LoadTime;
@@ -26,7 +26,7 @@ private:
 public:
 	void handleEvent(const SDL_Event& event) override;
 
-	Bow(Rectangle pos, Texture* tex, Point2D<> speed, int NFlechas, bool armado, Point2D<> Address, PlayState* game);
+	Bow(Rectangle pos, Texture* tex, Point2D<> speed,  bool armado, Point2D<> Address, PlayState* game);
 
 	void render() const override;
 	bool update(float delta) override;
